@@ -1495,7 +1495,7 @@
 
   /*
    * Il sigillo del vino: i quattro punti il cui pannello non nomina un
-   * provider e porta la promessa della lista dei vini. Il segno è un disco
+   * provider e lista soltanto i suoi vini. Il segno è un disco
    * bordeaux da 22 px col bicchiere Material `wine_bar` di crema dentro, senza
    * l'anello del punto semplice. Si distingue dai Bagni — bronzo su crema, una
    * targa — per riempimento e contrasto invertito, mai per la sola tinta. Il
@@ -1670,10 +1670,6 @@
    */
   .mappa__dialog-wines {
     margin: var(--space-3) 0 0;
-  }
-
-  .mappa__dialog-wine {
-    margin: 0;
   }
 
   .mappa__dialog-wine + .mappa__dialog-wine {

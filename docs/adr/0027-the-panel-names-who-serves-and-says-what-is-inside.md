@@ -146,11 +146,11 @@ sentence says what visitors find inside.**
 - **Print `vino` on the four panels with no provider.** Rejected: it reads as an
   unfinished field, and it is not a sentence.
 - **Say `prossimamente` on the wine panels.** Rejected: the content policy bans
-  it, and it is filler rather than a commitment. The promise says what the
-  Comitato will do, not that something is vaguely coming.
+  it, and it is filler rather than a commitment. The promise said what the
+  Comitato would do, not that something was vaguely coming.
 - **Write a different sentence for each of the four wine panels.** Rejected:
-  they share the same confirmed fact — wine, and the list to come — and one
-  sentence keeps the promise consistent and easy to withdraw.
+  they shared the same confirmed fact — wine, and the list to come — and one
+  sentence kept the promise consistent and easy to withdraw.
 - **Keep the `senza fretta` cadence on every panel.** Rejected: repeated on five
   panels it stopped reading as hospitality and became the page's only mood, and
   the wine promise leaned on the cadence instead of on the commitment it makes.

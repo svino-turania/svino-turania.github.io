@@ -56,13 +56,12 @@ one provider: each provider is a serving, and the Cantina opens one dot and
 one panel for each. The panels of a split Cantina share the house-title
 heading and differ in their provider line and sentence. Where the panel names
 no provider and lists only its wines, the dot is a bordeaux seal with a wine
-glass; a serving whose confirmed provider serves beer carries a
-bordeaux disc with a beer glass; every other dot stays plain. The marks state
-what visitors find inside one serving — not a kind of Cantina, and not a
-count. The Mappa states
-no count of Cantine, no route order, no title the Comitato has not confirmed and
-no price. Do not infer a number, a menu, a vendor, a duration or a price from the
-term: none of those is decided.
+glass; a serving whose confirmed provider serves beer carries a bordeaux disc
+with a beer glass; every other dot stays plain. The marks state what visitors
+find inside one serving — not a kind of Cantina, and not a count. The Mappa
+states no count of Cantine, no route order, no title the Comitato has not
+confirmed and no price. Do not infer a number, a menu, a vendor, a duration or
+a price from the term: none of those is decided.
 
 ## Provider
 
@@ -72,6 +71,14 @@ confirmed by the Comitato and appears on the panel's provider line — its own
 paragraph under the house title, one name per line, never joined to the food.
 A Cantina may have more than one provider: each is a serving, with its own dot
 and panel under the Cantina's house title.
+
+## Producer
+
+The label or winery on a wine's bottle, printed on the wine list under the
+wine's name. A producer is not a provider: the provider serves at the Cantina,
+while the producer made the wine. The four Cantine that serve only wine pair
+each wine with its producer, and the name is shown as confirmed — no price,
+vintage or denomination is added.
 
 ## Cassa
 

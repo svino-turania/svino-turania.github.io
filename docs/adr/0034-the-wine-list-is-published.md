@@ -19,8 +19,12 @@ said the list of wines would arrive on this page, and it was the content
 policy's one deliberate exception to the no-placeholder rule. The Comitato has
 now supplied the list. Betta's handwritten sheet of 28 November 2026 groups
 eight wines into four supplier pairs, fifteen bottles each — 120 bottles for
-four Cantine, two types each — and the 1 December 2026 message assigns each
-pair to its Cantina. The promise can be kept, so the sentence must not stay.
+four Cantine, two types each — and the 1 December 2026 messages assign most
+pairs. The issue settles the last placement: the Ripasso moves to Santu for the
+polenta, its paired Cerasuolo goes with it, and Buzzarone fills Casianu. The
+page follows that split, which is recorded on the ticket; it is not a direct
+chat confirmation of every pair. The promise can be kept, so the sentence must
+not stay.
 
 ## Decision
 
@@ -30,7 +34,7 @@ that list: a panel with no provider that lists its wines.**
 
 ### The confirmed content
 
-The pairs are published in this order, exactly as the Comitato confirmed them:
+The pairs are published in this order, exactly as the ticket confirms them:
 
 | Panel heading | Panel id | Wine | Producer |
 |---|---|---|---|
@@ -95,9 +99,9 @@ The pairs are published in this order, exactly as the Comitato confirmed them:
 - **The sentence is removed from the page, the README and the current ADRs.**
   It is not rewritten as a new invitation and not kept beside the list: the
   list is now the fact, and the content policy has no exception.
-- **A test guards the absence.** No current document may reintroduce the
-  promise, and the old content-policy assertion that required four copies is
-  gone.
+- **The content-policy test guards the page.** It fails if the promise returns
+  to the served page, and the old assertion that required four copies is gone.
+  The README and the current ADRs record the removal for the editor.
 
 ## Consequences
 

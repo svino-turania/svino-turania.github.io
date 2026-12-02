@@ -253,7 +253,8 @@ and stops on the circle's border, as a stepped-aside dot's gold hairline does.
 The accessible Bagno sits on its point and carries no hairline. Each dot also
 blooms a slow ring of its ink — the plan's only repeating motion — so the
 chapter reads as openable where nothing hovers, while the Casse carry no ring
-and the Bagni stay still. There is no list: the dialogs are the entries. While
+and the Bagni stay still. There is no separate list of entries: the dialogs are
+the entries, and the only list the chapter carries is a wine panel's own. While
 a panel or the expanded map is open the page behind holds still: nothing
 scrolls it, and the bar's place is kept so nothing shifts sideways as it goes.
 The chapter states no count, no number, no route and no order, and names no
@@ -602,7 +603,7 @@ them.
 
 A test requires one dot and one dialog per
 Comitato-confirmed serving and the same `id` set; it fails if the chapter
-carries a list, any digit at all
+carries a visible list outside the dialogs, any digit at all
 (no count, no numbered pin), a connecting route line, an unconfirmed Cantina or
 an unconfirmed title. Do not edit `assets/img/mappa-del-borgo.svg` by hand: the
 plan is exported outside this repository from the cadastral base, and a changed
@@ -1311,9 +1312,9 @@ following are absent by choice:
   "prossimamente" and the like.
 
 There are no exceptions. The wine list is confirmed content, not placeholder
-copy: the four Cantine that serve only wine publish the wines the Comitato
-assigned on 1 December 2026, every wine with its producer, and a test pins each
-pair, in order (ADR-0034).
+copy: the four Cantine that serve only wine publish the split settled on the
+issue — the 28 November 2026 sheet and the 1 December 2026 messages — every
+wine with its producer, and a test pins each pair, in order (ADR-0034).
 
 The Comitato confirmed two channels in November 2026, and the page links them
 as icon-only actions in the closing band: the Instagram profile at

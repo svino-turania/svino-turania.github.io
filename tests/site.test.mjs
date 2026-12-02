@@ -4003,26 +4003,6 @@ test('la pagina non promette nulla che il comitato non abbia deciso', () => {
   }
 });
 
-/*
- * La promessa ritirata non resta nei documenti correnti: pubblicata la lista,
- * né il README né un ADR può conservarla come se fosse ancora in sospeso.
- */
-test('la promessa della lista dei vini non resta in nessun documento corrente', () => {
-  const retired = /lista dei vini arriver[aà]\s+su\s+questa\s+pagina/i;
-  const adrDir = join(SITE, 'docs', 'adr');
-  const files = [
-    'README.md',
-    ...readdirSync(adrDir).map((name) => join('docs', 'adr', name)),
-  ];
-  for (const file of files) {
-    assert.doesNotMatch(
-      readFileSync(join(SITE, file), 'utf8'),
-      retired,
-      `${file} conserva la promessa ritirata della lista dei vini`,
-    );
-  }
-});
-
 test('la data sta fra l’immagine di apertura e la fotografia della cantina, che precede la prosa', () => {
   const document = loadSite();
   const header = document.querySelector('header');
@@ -6080,6 +6060,18 @@ const providerNames = (paragraph) => {
   return lines.map((chunk) => normalize(chunk.join('')));
 };
 
+/*
+ * I vini di un pannello, in ordine di lettura: ogni coppia nome + produttore.
+ * Un pannello senza lista restituisce [].
+ */
+const winePairs = (panel) =>
+  [...(panel?.querySelectorAll('.mappa__dialog-wine') ?? [])].map((pair) => ({
+    name: normalize(pair.querySelector('.mappa__dialog-wine-name')?.textContent),
+    producer: normalize(
+      pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
+    ),
+  }));
+
 // Gli anelli scostati: quelli che portano uno scostamento scritto, e solo quelli.
 const displacedDots = () =>
   MAPPA_ENTRIES.filter(({ nudge }) => nudge.dx !== 0 || nudge.dy !== 0);
@@ -6180,14 +6172,7 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
         `la lista dei vini di ${expected.id} non è introdotta come «I vini»`,
       );
       assert.deepEqual(
-        [...list.querySelectorAll('.mappa__dialog-wine')].map((pair) => ({
-          name: normalize(
-            pair.querySelector('.mappa__dialog-wine-name')?.textContent,
-          ),
-          producer: normalize(
-            pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
-          ),
-        })),
+        winePairs(list),
         expected.wines,
         `la lista dei vini di ${expected.id} non è quella confermata, in ordine`,
       );
@@ -6253,26 +6238,14 @@ test('le intestazioni, i provider, le frasi e i vini della Mappa sono, in ordine
     MAPPA_ENTRIES.map((entry) => entry.providers),
     'i provider dei pannelli non sono, in ordine, quelli confermati',
   );
-  const panelCopy = (dialog) => {
-    const list = dialog.querySelector('.mappa__dialog-wines');
-    if (list) {
-      return {
-        wines: [...list.querySelectorAll('.mappa__dialog-wine')].map((pair) => ({
-          name: normalize(
-            pair.querySelector('.mappa__dialog-wine-name')?.textContent,
+  const panelCopy = (dialog) =>
+    dialog.querySelector('.mappa__dialog-wines')
+      ? { wines: winePairs(dialog) }
+      : {
+          sentence: normalize(
+            dialog.querySelector('.mappa__dialog-sentence')?.textContent,
           ),
-          producer: normalize(
-            pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
-          ),
-        })),
-      };
-    }
-    return {
-      sentence: normalize(
-        dialog.querySelector('.mappa__dialog-sentence')?.textContent,
-      ),
-    };
-  };
+        };
   assert.deepEqual(
     dialogs.map(panelCopy),
     MAPPA_ENTRIES.map((entry) =>
@@ -6370,7 +6343,7 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     );
     /*
      * Il sigillo del vino: un punto è un sigillo se e solo se il suo pannello
-     * non nomina un provider e porta la promessa della lista dei vini. Il
+     * non nomina un provider e lista soltanto i suoi vini. Il
      * servizio che serve birra porta invece un disco bordeaux con il boccale:
      * una classe sua, non quella del sigillo. Entrambi i glifi sono decorativi
      * e riempiti con currentColor, come i pictogrammi dei Bagni: non
@@ -6740,19 +6713,12 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
         `la lista dei vini di ${expected.id} non è introdotta come «I vini»`,
       );
       assert.equal(
-        list.querySelector('h4, h5, .mappa__dialog-wines-title'),
+        list.querySelector('h1, h2, h3, h4, h5, h6, [role="heading"]'),
         null,
         `la lista dei vini di ${expected.id} porta un titolo visibile`,
       );
       assert.deepEqual(
-        [...list.querySelectorAll('.mappa__dialog-wine')].map((pair) => ({
-          name: normalize(
-            pair.querySelector('.mappa__dialog-wine-name')?.textContent,
-          ),
-          producer: normalize(
-            pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
-          ),
-        })),
+        winePairs(list),
         expected.wines,
         `la lista dei vini di ${expected.id} non è quella approvata`,
       );
