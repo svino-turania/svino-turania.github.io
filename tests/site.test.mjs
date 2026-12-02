@@ -5878,8 +5878,8 @@ const MAPPA_ENTRIES = Object.freeze([
     wines: [
       { name: 'Pecorino', producer: 'Gentile' },
       {
-        name: 'Montepulciano La Valle dei Parieti',
-        producer: 'Fattoria Rose Rosse',
+        name: 'Montepulciano Paries',
+        producer: 'La Valle Dei Parete',
       },
     ],
     x: '61.21%',

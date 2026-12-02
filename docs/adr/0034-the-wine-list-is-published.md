@@ -41,7 +41,7 @@ The pairs are published in this order, exactly as the ticket confirms them:
 | Quissi de Casianu | `cantina-casianu` | Montepulciano La Grondaia | Olivastri |
 | | | Cerasuolo | Buzzarone |
 | Quissi de Santuccella | `cantina-santuccella` | Pecorino | Gentile |
-| | | Montepulciano La Valle dei Parieti | Fattoria Rose Rosse |
+| | | Montepulciano Paries | La Valle Dei Parete |
 | Quissi de Gabriele | `cantina-gabriele` | Montepulciano Incanto | Marramiero |
 | | | Pecorino Scuderie Ducali | Centorame |
 | Quissi de Santu | `cantina-macellaru` | Ripasso della Valpolicella | Tommasi |
