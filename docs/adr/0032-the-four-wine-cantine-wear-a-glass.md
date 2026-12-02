@@ -7,7 +7,9 @@
   ADR-0024 (the bloom's ring follows the mark's size); ADR-0027 (the wine-list
   promise gains a mark on the plan; the panels stand unchanged)
 - **Amended by:** ADR-0033 (the plan gains a twelfth dot — a split serving — and
-  a second 22 px disc with a beer glass; the four seals and their rule stand)
+  a second 22 px disc with a beer glass; the four seals and their rule stand);
+  ADR-0034 (the seal's rule is re-derived from a panel with no provider that
+  lists its wines; the disc, the glass and the fallbacks stand)
 - **Related:** ADR-0023, ADR-0030, `GLOSSARY.md` (*Cantina*, *Mappa del
   Borgo*), README (*Composition*, *Editorial workflow*, *Content policy*,
   *Tests*), `index.html`, `assets/css/style.css`, `tests/site.test.mjs`
@@ -20,8 +22,8 @@ place offers by opening its panel. The prose already promises that the walk
 stops to eat, and ADR-0027 gave every panel its facts: a provider line where
 the Comitato has confirmed one, and a sentence on what visitors find inside.
 
-Those facts already split the plan. Four panels name no provider and carry the
-wine-list promise; six name dishes; and `Quissi de Brunetto` names a provider,
+Those facts already split the plan. Four panels name no provider and serve only
+wine; six name dishes; and `Quissi de Brunetto` names a provider,
 `Da Tobia`, with gin e amari — something besides wine, and no food at all. Any
 mark that claims to label *food* has to either misdraw `Quissi de Brunetto` or
 introduce a third class for it.
@@ -34,9 +36,11 @@ with a wine glass; every other entry keeps the plain dot.**
 ### Which dots
 
 - **The rule is derived from the panel, not from a new confirmation.** A dot is
-  a seal if and only if its panel has no provider and carries the wine-list
-  sentence. Today those are `Quissi de Casianu`, `Quissi de Santuccella`,
+  a seal if and only if its panel has no provider and lists its wines. Today
+  those are `Quissi de Casianu`, `Quissi de Santuccella`,
   `Quissi de Santu` (the macellaru dot) and `Quissi de Gabriele`.
+  *Amended by ADR-0034:* when the list was published, the predicate changed
+  from the shared wine-list sentence to the panel's wine list.
 - **The plain dots are the other seven**: the six with a confirmed dish
   (Medecu, Cacafino, Callaru, the ammazzatora, Puzzicò and the piazzale) and
   `Quissi de Brunetto`.
@@ -46,8 +50,8 @@ with a wine glass; every other entry keeps the plain dot.**
   which is which.
 - **The mark follows the panel's facts.** If the Comitato confirms a provider
   for one of the four, that panel gains the provider line and a sentence
-  written from the new facts, and its dot returns to plain. If the promise is
-  withdrawn, the sentence goes and the seal goes with it.
+  written from the new facts, and its dot returns to plain. If the wine list is
+  withdrawn or emptied, the seal goes with it (ADR-0034).
 
 ### How it is drawn
 

@@ -55,8 +55,8 @@ panel opened from it; there is no separate list. A Cantina may have more than
 one provider: each provider is a serving, and the Cantina opens one dot and
 one panel for each. The panels of a split Cantina share the house-title
 heading and differ in their provider line and sentence. Where the panel names
-no provider and carries the wine-list sentence, the dot is a bordeaux seal
-with a wine glass; a serving whose confirmed provider serves beer carries a
+no provider and lists only its wines, the dot is a bordeaux seal with a wine
+glass; a serving whose confirmed provider serves beer carries a
 bordeaux disc with a beer glass; every other dot stays plain. The marks state
 what visitors find inside one serving — not a kind of Cantina, and not a
 count. The Mappa states
@@ -144,7 +144,8 @@ foot, where the Pro Loco serves arrosticini, panini con salsiccia and hot
 dog — are bordeaux dots, the page's only bordeaux marks, and each dot is a
 button that opens the serving's panel, carrying the place's name (a Cantina's
 house title, or the piazzale's), the provider where one is confirmed, and a
-sentence on what visitors find inside. A Cantina with two confirmed providers
+sentence on what visitors find inside — or, on a Cantina that serves only
+wine, the list of its wines with their producers. A Cantina with two confirmed providers
 opens two dots under the same house title: both are joined to the Cantina's
 true point by a gold hairline, and their panels share the heading and differ
 in their provider line and sentence. Four of the dots — the Cantine whose

@@ -9,7 +9,9 @@
   seals with a wine glass; the panels stand); ADR-0033 (the two-provider
   Cantina splits into two servings, each with its own dot, panel and provider
   line; the shared-paragraph rule and the "not assigned" sentence stand only as
-  history)
+  history); ADR-0034 (the wine-list promise is fulfilled and removed; the four
+  wine panels replace the shared sentence with a wine list, and the seal is
+  re-derived from a panel with no provider that lists its wines)
 - **Related:** ADR-0022, ADR-0023, ADR-0024, ADR-0025, ADR-0026, `GLOSSARY.md`
   (*Cantina*, *Mappa del Borgo*), README (*Composition*, *Editor workflow*,
   *Content policy*, *Tests*), `index.html`, `assets/css/style.css`,
@@ -49,6 +51,8 @@ sentence says what visitors find inside.**
 - **No provider, no paragraph.** On the four Cantine that serve only wine the
   provider element is absent — not empty, not a dash, not a generic word — and
   the sentence follows the heading at the same spacing it has after a provider.
+  *Amended by ADR-0034:* those four panels now follow the heading with the list
+  of their wines, not the sentence.
 - **No new focus stop and no new behaviour.** The provider and the sentence are
   ordinary text; Tab still reaches only the dot and `Chiudi`, and Esc,
   click-outside, focus return, the opening motion, print and the no-script
@@ -76,7 +80,7 @@ sentence says what visitors find inside.**
   wording and their order.
 - **One invitation each, and no repeated gesture.** The panels do not share a
   catchphrase: `senza fretta` and `con calma` are not used as a closing formula,
-  and the wine-list promise carries the commitment without a mood borrowed to
+  and the wine-list promise carried the commitment without a mood borrowed to
   fill it. An invitation that appears on every panel stops being an invitation
   and becomes the page's one tone.
 - **Every panel is pinned verbatim.** The suite asserts each provider and each
@@ -85,21 +89,20 @@ sentence says what visitors find inside.**
 
 ### The wine-list promise
 
-- **One sentence for the four Cantine with no provider.** *Assaggiate il vino:
-  la lista dei vini arriverà su questa pagina.*
-- **It is a commitment, not a placeholder.** This is a deliberate exception to
-  the content policy's no-placeholder rule: the Comitato will publish the list,
-  and the sentence says so in the future tense. It carries no timeline word —
-  not `presto`, not `a breve`, not `prossimamente` — because the page cannot
-  keep a timeline it has not been given. `Arriverà` says the list is coming
-  without promising when.
-- **A test pins it.** The content-policy block pins the sentence verbatim and
-  requires its four occurrences, so a later edit cannot soften it into filler.
-- **Withdrawal means removal.** If the Comitato withdraws the commitment, the
-  sentence is removed, not hedged. If it later confirms a provider for one of
-  these Cantine, that panel gains the provider line and a sentence written from
-  the new facts; the shared sentence then covers only the panels still without
-  a provider.
+- **One sentence for the four Cantine with no provider.** It said the list of
+  wines would arrive on this page, in the future tense.
+- **It was a commitment, not a placeholder.** It was a deliberate exception to
+  the content policy's no-placeholder rule: the Comitato would publish the
+  list, and the sentence said so without a timeline word — not `presto`, not
+  `a breve`, not `prossimamente`.
+- **A test pinned it.** The content-policy block pinned the sentence verbatim
+  and required its four occurrences, so a later edit could not soften it into
+  filler.
+- **The promise was kept.** The Comitato confirmed the eight wines and their
+  per-Cantina assignment on 1 December 2026; the four panels now list their
+  wines in place of the sentence, which is removed. A panel that later gains a
+  provider still gains the provider line and a sentence written from the new
+  facts (ADR-0034).
 
 ### The piazzale
 
@@ -113,12 +116,13 @@ sentence says what visitors find inside.**
   reader hears the names as ordinary text in visual order, after the heading.
 - **An unconfirmed provider is simply absent**, which reads as deliberate
   because the panel's other two parts still stand in their places.
-- **The page keeps its voice.** The panels now invite rather than list, and the
-  shared wine-list sentence turns an absence into a promise the Comitato can
-  keep.
-- **The content policy has one documented exception**, pinned by a test, so a
-  future editor sees why the wine-list sentence is allowed and why nothing like
-  it may be added elsewhere.
+- **The page keeps its voice.** The panels invite rather than list, and the
+  shared wine-list sentence turned an absence into a promise the Comitato could
+  keep; ADR-0034 fulfils that promise and replaces the sentence with the list.
+- **The content policy had one documented exception**, pinned by a test, so a
+  future editor saw why the wine-list sentence was allowed and why nothing like
+  it could be added elsewhere. ADR-0034 removed the exception when the list was
+  published.
 - **The panel's frame, motion, print and no-script behaviour are untouched.**
   The suite's existing guards for them pass unchanged; the new rules add no
   movement, colour, font or frame.
