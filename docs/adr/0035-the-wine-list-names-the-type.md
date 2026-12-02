@@ -1,7 +1,7 @@
 # The wine list names the type
 
 - **Status:** accepted
-- **Date:** 2026-12-02
+- **Date:** 2026-12-03
 - **Amends:** ADR-0034 (the wine list gains the wine's type beside the
   producer; the description list, its registers, the seal and the four panels
   stand)
