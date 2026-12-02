@@ -5822,8 +5822,8 @@ const MAPPA_ENTRIES = Object.freeze([
     name: 'Quissi de Casianu',
     providers: [],
     wines: [
-      { name: 'Montepulciano La Grondaia', producer: 'Olivastri' },
-      { name: 'Cerasuolo', producer: 'Buzzarone' },
+      { name: 'Montepulciano La Grondaia', producer: 'Olivastri', type: 'Rosso' },
+      { name: 'Cerasuolo', producer: 'Buzzarone', type: 'Rosato' },
     ],
     x: '43.52%',
     y: '43.19%',
@@ -5876,10 +5876,11 @@ const MAPPA_ENTRIES = Object.freeze([
     name: 'Quissi de Santuccella',
     providers: [],
     wines: [
-      { name: 'Pecorino', producer: 'Gentile' },
+      { name: 'Pecorino', producer: 'Gentile', type: 'Bianco' },
       {
         name: 'Montepulciano Paries',
         producer: 'La Valle Dei Parete',
+        type: 'Rosso',
       },
     ],
     x: '61.21%',
@@ -5891,8 +5892,8 @@ const MAPPA_ENTRIES = Object.freeze([
     name: 'Quissi de Santu',
     providers: [],
     wines: [
-      { name: 'Ripasso della Valpolicella', producer: 'Tommasi' },
-      { name: 'Cerasuolo Scuderie Ducali', producer: 'Centorame' },
+      { name: 'Ripasso della Valpolicella', producer: 'Tommasi', type: 'Rosso' },
+      { name: 'Cerasuolo Scuderie Ducali', producer: 'Centorame', type: 'Rosato' },
     ],
     x: '47.43%',
     y: '72.24%',
@@ -5932,8 +5933,8 @@ const MAPPA_ENTRIES = Object.freeze([
     name: 'Quissi de Gabriele',
     providers: [],
     wines: [
-      { name: 'Montepulciano Incanto', producer: 'Marramiero' },
-      { name: 'Pecorino Scuderie Ducali', producer: 'Centorame' },
+      { name: 'Montepulciano Incanto', producer: 'Marramiero', type: 'Rosso' },
+      { name: 'Pecorino Scuderie Ducali', producer: 'Centorame', type: 'Bianco' },
     ],
     x: '27.65%',
     y: '44.30%',
@@ -6061,8 +6062,8 @@ const providerNames = (paragraph) => {
 };
 
 /*
- * I vini di un pannello, in ordine di lettura: ogni coppia nome + produttore.
- * Un pannello senza lista restituisce [].
+ * I vini di un pannello, in ordine di lettura: ogni coppia nome + produttore +
+ * tipo. Un pannello senza lista restituisce [].
  */
 const winePairs = (panel) =>
   [...(panel?.querySelectorAll('.mappa__dialog-wine') ?? [])].map((pair) => ({
@@ -6070,6 +6071,7 @@ const winePairs = (panel) =>
     producer: normalize(
       pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
     ),
+    type: normalize(pair.querySelector('.mappa__dialog-wine-type')?.textContent),
   }));
 
 // Gli anelli scostati: quelli che portano uno scostamento scritto, e solo quelli.
@@ -8417,30 +8419,41 @@ test('il pannello della Mappa separa chi serve dalla frase, in due registri', ()
   assert.match(wineName, /font-size:\s*var\(--step-0\)/, 'il vino non usa il gradino di lettura');
   assert.match(wineName, /color:\s*var\(--ink\)/, 'il vino non scrive in inchiostro');
 
-  const wineProducer = ruleBodyFor(css, '.mappa__dialog-wine-producer');
-  assert.ok(wineProducer, 'manca la regola del produttore del vino');
-  assert.match(wineProducer, /font-family:\s*var\(--sans\)/, 'il produttore non usa il sans');
-  assert.match(wineProducer, /text-transform:\s*uppercase/, 'il produttore non è maiuscolo');
+  const wineMeta = ruleBodyFor(css, '.mappa__dialog-wine-meta');
+  assert.ok(wineMeta, 'manca la regola del produttore e del tipo del vino');
+  assert.match(wineMeta, /font-family:\s*var\(--sans\)/, 'il produttore non usa il sans');
+  assert.match(wineMeta, /text-transform:\s*uppercase/, 'il produttore non è maiuscolo');
   assert.match(
-    wineProducer,
+    wineMeta,
     /font-size:\s*var\(--step--1\)/,
     'il produttore non usa il gradino più piccolo',
   );
-  assert.match(wineProducer, /font-weight:\s*700/, 'il produttore non è in grassetto');
+  assert.match(wineMeta, /font-weight:\s*700/, 'il produttore non è in grassetto');
   assert.match(
-    wineProducer,
+    wineMeta,
     /letter-spacing:\s*0\.16em/,
     'il produttore non usa la spaziatura delle etichette stampate',
   );
   assert.match(
-    wineProducer,
+    wineMeta,
     /color:\s*var\(--ink-muted\)/,
     'il produttore non usa l’inchiostro spento',
+  );
+  assert.match(wineMeta, /display:\s*flex/, 'produttore e tipo non stanno sulla stessa riga');
+  assert.match(wineMeta, /flex-wrap:\s*wrap/, 'produttore e tipo non vanno a capo');
+
+  const wineSeparator = ruleBodyFor(css, '.mappa__dialog-wine-type::before');
+  assert.ok(wineSeparator, 'manca il punto medio fra produttore e tipo');
+  assert.match(wineSeparator, /content:\s*"·"/, 'il tipo non è separato dal produttore');
+  assert.match(
+    wineSeparator,
+    /padding-inline-end:\s*var\(--space-1\)/,
+    'il punto medio non si stacca dal tipo di --space-1',
   );
 
   // The frame, the close control and the panel's motion are untouched by the
   // new content: the register adds no colour, font, rule, shadow or radius.
-  for (const body of [provider, sentence, wines, winePair, wineName, wineProducer]) {
+  for (const body of [provider, sentence, wines, winePair, wineName, wineMeta, wineSeparator]) {
     assert.doesNotMatch(body, /border|box-shadow|background|border-radius/, 'la nuova riga porta una cornice o un fondo');
     assert.doesNotMatch(body, /\b(?:animation|transition)\s*:/, 'la nuova riga aggiunge movimento');
   }
