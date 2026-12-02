@@ -6,7 +6,10 @@
   paragraph and a sentence; the heading, the dots, the positions, the Casse,
   the labels, the fallbacks and the script contract stand)
 - **Amended by:** ADR-0032 (the four wine-list panels' dots become bordeaux
-  seals with a wine glass; the panels stand)
+  seals with a wine glass; the panels stand); ADR-0033 (the two-provider
+  Cantina splits into two servings, each with its own dot, panel and provider
+  line; the shared-paragraph rule and the "not assigned" sentence stand only as
+  history)
 - **Related:** ADR-0022, ADR-0023, ADR-0024, ADR-0025, ADR-0026, `GLOSSARY.md`
   (*Cantina*, *Mappa del Borgo*), README (*Composition*, *Editor workflow*,
   *Content policy*, *Tests*), `index.html`, `assets/css/style.css`,
@@ -39,6 +42,10 @@ sentence says what visitors find inside.**
   paragraph, joined by a `<br>` with no separator and no rank; the sentence says
   nothing about which one serves which item, because the Comitato has not
   assigned them.
+  *Amended by ADR-0033:* the Comitato's 26 November 2026 list assigns
+  `7 Capocce` to the ravioli al tartufo and `Palaterra` to the birra
+  artigianale, so the two providers no longer share one paragraph: each is a
+  serving with its own dot, panel and provider line.
 - **No provider, no paragraph.** On the four Cantine that serve only wine the
   provider element is absent — not empty, not a dash, not a generic word — and
   the sentence follows the heading at the same spacing it has after a provider.

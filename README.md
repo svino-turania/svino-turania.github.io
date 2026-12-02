@@ -201,28 +201,46 @@ piazza are in the served SVG; `Piazza Umberto I`, `la chiesa`, `il comune` and
 `Corso Trieste` are HTML labels over it, all four set level, with a discreet
 `N` and no scale bar, grid, frame or caption. The Comitato-confirmed Cantine —
 ten of them — and the `Piazzale della chiesa`, the Pro Loco's stand in the little
-square at the church's foot, are bordeaux dots, the page's only bordeaux-filled
-marks, and each dot is a button that opens its own native dialog. The panel is
-three parts: the place's name as the heading — a Cantina's house title — then,
-where the Comitato has confirmed one, the provider on a line of its own, and
-then one sentence on what visitors find inside. The provider wears the page's
-printed-label register — sans, uppercase, the small step, muted ink — so it
-reads as a caption and not as part of the food list; two providers stand on two
-equal lines with no separator and no rank. Where no provider is confirmed the
-line is simply absent. The sentence speaks in the page's `voi` voice and adds
-no fact the Comitato has not confirmed; the four Cantine that serve only wine
-share one sentence promising that the list of wines will arrive on this page.
+square at the church's foot, are the Mappa's entries, drawn as bordeaux dots,
+the page's only bordeaux-filled marks. There are twelve dots for eleven places
+because `Quissi de Callaru` has two confirmed providers, 7 Capocce and
+Palaterra: the Cantina opens one dot and one panel for each serving, under the
+same house title. Every dot is a button that opens its own native dialog. The
+panel is three parts: the place's name as the heading — a Cantina's house title
+— then, where the Comitato has confirmed one, the provider on a line of its
+own, and then a short line of copy on what visitors find inside. The provider
+wears the page's printed-label register — sans, uppercase, the small step, muted ink — so
+it reads as a caption and not as part of the food list. A serving names one
+provider; where a Cantina has two, each panel names its own. Where no provider
+is confirmed the line is simply absent. The sentence speaks in the page's `voi`
+voice and adds no fact the Comitato has not confirmed; the four Cantine that
+serve only wine share one sentence promising that the list of wines will arrive
+on this page.
+
 Four of those dots — the Cantine whose panel confirms nothing but wine — are
-22 px bordeaux seals with the Material `wine_bar` glass knocked out in cream;
-the other seven keep the plain ring and dot. The pair reads *only wine* /
-*serves something besides wine*, so `Quissi de Brunetto`, confirmed with Da
-Tobia's gin and amari, stays honestly plain. The seal adds no word, no legend
-and no count: the panel's sentence is its explanation, and the dot still
-announces the place's name alone.
+22 px bordeaux seals with the Material `wine_bar` glass knocked out in cream.
+The Palaterra serving carries the same 22 px bordeaux disc with the Material
+`sports_bar` beer glass in cream, in its own class and not the wine seal's:
+it says *birra*, where the seal says *only wine*. Every other dot keeps the
+plain ring and dot. The plain pair reads *only wine* / *serves something
+besides wine*, so `Quissi de Brunetto`, confirmed with Da Tobia's gin and amari,
+stays honestly plain. The marks add no word, no legend and no count: the
+panel's sentence is the explanation, and a dot announces its place and — where
+the Cantina is split — its provider.
+
+The split Cantina's two dots both start from the Cantina's true point on the
+plan. A gold hairline joins each to that point, and they step further than the
+ordinary 18 px limit so that neither 44 px target covers the other's centre;
+the pair is the page's one declared exception to the nudge rule. Both panels
+keep the visible heading `Quissi de Callaru`, and each dot and its dialog are
+named by the heading and the provider line together, so a screen reader hears
+`Quissi de Callaru La Forcella - 7 Capocce` and `Quissi de Callaru Palaterra`
+and can tell the two controls apart.
 Two Casse are quiet gold marks that name themselves with the word `Cassa` and
 open nothing. The entries and the Casse stand where the plan draws them; where
 a dot must step aside so a thumb can reach it, a short gold hairline joins it
-to its true position. Two Bagni are bronze signs that name themselves to a
+to its true position — and the split Cantina's two dots, starting from the same
+point, carry the hairline further so their targets stay apart. Two Bagni are bronze signs that name themselves to a
 screen reader alone: the two-figure WC pictogram at the church and the
 wheelchair symbol on the comune's building at the plan's south — the Material
 Icons `wc` and `accessible` glyphs, recoloured in the ink-muted bronze, each
@@ -256,7 +274,7 @@ returns the plan to the chapter at fit. A dot inside the expanded map still open
 panel above it, and returns to the same view when the panel closes. Bordeaux
 stays the entries' dots alone; the Casse are gold marks beside them.
 
-Without JavaScript the eleven dialogs flow under the plan and the expand control
+Without JavaScript the twelve dialogs flow under the plan and the expand control
 is not shown; on paper the plan, the entries, the Cassa marks and the two Bagni
 print in order and the control is not printed. The plan is a generated asset:
 the permission to publish a derived plan, the source data and the export
@@ -272,7 +290,9 @@ Bagni — the facility marks, their points and sign offsets, their pictograms,
 the no-script and print fallbacks and the plan's description; ADR-0032 records
 the four wine seals — the rule derived from the panels, the disc and its cream
 glass, the ring that grows with the mark, and the print and no-script
-fallbacks.
+fallbacks; ADR-0033 records the split Cantina — the serving model, the two dots
+joined to one true point, the beer disc and the accessible names that keep the
+two controls apart.
 
 The Programma follows as the second illustrated chapter and as the page's
 mid-walk strong surface: a full-bleed bordeaux interlude with the printed label — sans, the
@@ -469,7 +489,7 @@ a short comment beside it in the file:
 | Edition               | `II EDIZIONE`                  | the lockup beside the signature, the colophon and the metadata |
 | Opening image description | the approved Italian sentence | the `alt` attribute of the image in `.hero-photo`          |
 | Photograph description| the approved Italian sentence  | the `alt` attribute of the Cantina photograph                 |
-| Marks on the map      | ten Comitato-confirmed Cantine, the `Piazzale della chiesa`, two Casse and two Bagni | one dot button and one `<dialog>` with the same `id` per entry, the panel carrying the provider line and the sentence; four of the dots, those whose panel confirms only wine, wear `mappa__dot--seal` and the cream `wine_bar` glass on a bordeaux disc; two non-interactive gold marks, each with its `Cassa` label; two non-interactive bronze circles around the `Bagno` and `Bagno accessibile` pictograms, the church's joined to its true point by a bronze hairline, with no visible word; no list |
+| Marks on the map      | ten Comitato-confirmed Cantine (one, `Quissi de Callaru`, with two providers), the `Piazzale della chiesa`, two Casse and two Bagni | one dot button and one `<dialog>` with the same `id` per serving, the panel carrying the provider line and the sentence; a Cantina with two providers opens two dots and two panels under the same house title, both joined to its true point by a gold hairline, each dot and dialog named by the heading and its provider; four of the dots, those whose panel confirms only wine, wear `mappa__dot--seal` and the cream `wine_bar` glass on a bordeaux disc; the Palaterra serving wears `mappa__dot--beer` and the cream `sports_bar` glass on the same disc; two non-interactive gold marks, each with its `Cassa` label; two non-interactive bronze circles around the `Bagno` and `Bagno accessibile` pictograms, the church's joined to its true point by a bronze hairline, with no visible word; no list |
 | Locandina download    | `assets/download/locandina-svino-ii-edizione.jpg` | the single link in the closing band, at every width |
 
 The date is the one value the page states in several forms. Change
@@ -516,12 +536,14 @@ add no categories to that promise — no entry, price or duration — until the
 Comitato decides them.
 
 The Mappa's entries are edited in one place each: one dot button in the plan
-and one `<dialog>` with the same `id`. The panel has three slots, in this order:
-the heading, the place's name — a Cantina's house title or the piazzale's; the
+and one `<dialog>` with the same `id`. A serving is one confirmed provider at a
+place, or the place itself where no provider is confirmed; a Cantina with two
+providers — today only `Quissi de Callaru` — opens one dot and one panel for
+each, under the same heading. The panel has three slots, in this order: the
+heading, the place's name — a Cantina's house title or the piazzale's; the
 provider line, present only where the Comitato has confirmed one — its own
-paragraph, with two names on two lines joined by a `<br>` and no separator or
-rank — and the sentence, one line of copy that says what visitors find inside.
-To add a provider, add
+paragraph naming that serving's provider — and the sentence, one line of copy
+that says what visitors find inside. To add a provider, add
 `<p class="mappa__dialog-provider">`; to withhold one, leave it out — never
 print a dash or a generic word. Each sentence is derived only from facts the
 Comitato has confirmed, in the page's `voi` voice, and adds no price, time, menu,
@@ -537,19 +559,27 @@ its own `--bloom` — its place in the plan's order, from zero — so the stagge
 needs no stylesheet rule; to move one, change its two percentages, `--x` and
 `--y`, taken from the drawing box. A dot that steps aside for a thumb keeps its
 true position in `--nudge-x` / `--nudge-y` and a `span.mappa__leader` hairline,
-never more than 18 px. The two Cassa marks and their `Cassa` labels live beside
-the dots in the same drawing markup, and so do the four place labels: a
+never more than 18 px. The two dots of a split Cantina are the declared
+exception: both keep the Cantina's true point in `--x`/`--y`, carry the leader,
+and step further so neither 44 px target covers the other's centre. Each of
+their dots and dialogs references the heading and the provider paragraph in
+`aria-labelledby`, so the two controls have different names; the provider
+paragraph then needs an `id`. The two Cassa marks and their `Cassa` labels live
+beside the dots in the same drawing markup, and so do the four place labels: a
 `span.mappa__label` at the plan's `--x`/`--y`, plain for `la chiesa` and
 `il comune`, `mappa__label--place` for the piazza and `mappa__label--street`
 for the street.
 
 A dot is a seal if and only if its panel has no provider and carries the
 wine-list sentence: give it `mappa__dot--seal` and the inlined, `aria-hidden`
-Material `wine_bar` glyph. The other entries keep the plain ring and dot, and
-`Quissi de Brunetto` stays plain because its provider serves something besides
-wine. The suite pins the four seal ids, so confirming a provider for one of
-them turns it back into a plain dot in the same edit that writes its provider
-line and sentence.
+Material `wine_bar` glyph. A serving whose confirmed provider serves beer
+takes `mappa__dot--beer` and the inlined, `aria-hidden` Material `sports_bar`
+glyph on the same disc — today that is Palaterra at `Quissi de Callaru`. The
+other entries keep the plain ring and dot, and `Quissi de Brunetto` stays plain
+because its provider serves something besides wine. The suite pins the four
+seal ids and the one beer id, so confirming a provider for one of the seals
+turns it back into a plain dot in the same edit that writes its provider line
+and sentence.
 
 The two Bagni are facility marks, not entries: a `span.mappa__bagno` with
 `role="img"` and its `aria-label`, its plan point in `--x`/`--y` and, only
@@ -562,7 +592,7 @@ layer after the place labels and before the dots, so the entries paint above
 them.
 
 A test requires one dot and one dialog per
-Comitato-confirmed Cantina and the same `id` set; it fails if the chapter
+Comitato-confirmed serving and the same `id` set; it fails if the chapter
 carries a list, any digit at all
 (no count, no numbered pin), a connecting route line, an unconfirmed Cantina or
 an unconfirmed title. Do not edit `assets/img/mappa-del-borgo.svg` by hand: the
@@ -756,7 +786,7 @@ The test seam is the repository root, as a static server serves it. `npm test`
 runs `node --test tests/*.test.mjs`; there is no build to run first. The tests
 read `index.html`, its assets and its metadata as a visitor or link checker
 would: the printed facts, the Cantina prose, the Programma paragraph, the
-Mercatino paragraph and the Mappa's eleven dialog entries verbatim, the date
+Mercatino paragraph and the Mappa's twelve dialog entries verbatim, the date
 literals against `datetime`, the map destination, the declared language,
 headings and link names, the three narrow guards — two executable scripts, the
 Mappa's inline binding before the counter, with the counter pinned to
@@ -770,13 +800,13 @@ processor's privacy page. The pixel is the page's only external image request.
 
 The Mappa has its own guards. It pins the Comitato-confirmed dialog entries
 and their copy: the heading, the provider line — present with exactly the
-confirmed names, on two lines where there are two, and absent where there is
-none — and the sentence, each verbatim; it requires the four wine panels to
+confirmed names, one per serving, and absent where there is none — and the
+sentence, each verbatim; it requires the four wine panels to
 share one sentence, pins that sentence in the content-policy block, and asserts
 the old single inside line gone from the markup and the stylesheet. It also
 asserts the panel's two registers in the stylesheet — the provider's printed
 label and the sentence's serif — without a new frame, colour or motion. It
-requires one button dot and one dialog per entry, with the
+requires one button dot and one dialog per serving, with the
 same `id` set, and fails if the chapter still has a list or a `<details>`. It
 fails on any digit in the chapter (no count, no numbered pin), on text inside a
 dot, on a connecting route line, and on the unconfirmed rows and titles. It
@@ -784,7 +814,11 @@ requires exactly the four wine seals — the entries whose panel has no provider
 and carries the wine-list sentence, and no others — each carrying the inlined
 Material `wine_bar` glyph hidden from a screen reader, and it pins the disc's
 fill, the cream glass, the 22 px bloom ring and the seal case on the same 44 px
-target as the plain dot. It requires the plan to be an `<img>` pointing at the
+target as the plain dot. The Palaterra serving is pinned as the one
+`mappa__dot--beer`, with the `sports_bar` glyph on the same disc; the split
+Cantina's two dots are asserted to share the true point, to carry the leader,
+to sit further apart than the 44 px target's radius and to name their provider
+beside the heading, so the two controls differ. It requires the plan to be an `<img>` pointing at the
 shipped SVG, lazy and asynchronous, with its intrinsic 546 × 792 size and an
 `alt` that describes the plan without a digit or the piazza's name; it also
 requires the four place labels, the north mark and the absent scale, grid,
@@ -800,7 +834,7 @@ halo, the church sign's bronze hairline stopping on the border of its circle
 and the accessible sign's absence of one, and their presence without JavaScript
 and in print; it measures the church sign's
 clearance from the nearest entry ring at 280 px — 2.83 px — and requires it to
-grow with the drawing. It pins the no-script style that flows the ten dialogs
+grow with the drawing. It pins the no-script style that flows the twelve dialogs
 under the plan and hides the dead dots and close controls, the print rule that prints the
 plan, the entries, the two Cassa marks and the two Bagni with the close
 controls hidden, the dialog's screen-scoped opening and closing — its motion
@@ -971,10 +1005,11 @@ is the one exception delivered as a path.
 
 ## The Material pictograms
 
-The three pictograms on the Mappa are Google's Material Icons `wc`,
-`accessible` and `wine_bar`, taken unaltered and recoloured with
+The four pictograms on the Mappa are Google's Material Icons `wc`,
+`accessible`, `wine_bar` and `sports_bar`, taken unaltered and recoloured with
 `currentColor`: colour is the only change to the artwork. The first two are the
-Bagni's signs; `wine_bar` is the glass on the four wine seals. All three are
+Bagni's signs; `wine_bar` is the glass on the four wine seals; `sports_bar` is
+the beer glass on the Palaterra serving's disc. All four are
 inlined in `index.html`, so the page requests no icon host at runtime, and the
 Apache License 2.0 that covers them ships with the repository at
 `docs/licenses/Apache-2.0.txt`. The comments above the marks name the source.

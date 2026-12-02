@@ -1,6 +1,6 @@
 # Glossary
 
-The thirteen terms sVino uses, with the meaning the organisation gives them. Use
+The fourteen terms sVino uses, with the meaning the organisation gives them. Use
 this vocabulary and these spellings in code, tests, issues and documents; do
 not drift to synonyms.
 
@@ -47,14 +47,31 @@ panel prints as the heading. The host family who keeps the cellar and the
 provider who serves there are different things: the host family is never
 named, and only the provider appears, on the panel's provider line — its own
 paragraph under the heading, never joined to the food — where the Comitato has
-confirmed it. Each confirmed Cantina is one dot on the plan and
-one panel opened from it; there is no separate list. Where the panel names no
-provider and carries the wine-list sentence, the dot is a bordeaux seal with a
-wine glass; every other dot stays plain. The seal states what visitors find
-inside one place — not a kind of Cantina, and not a count. The Mappa states
+confirmed it.
+
+A serving is one confirmed provider at a place, or the place itself where no
+provider is confirmed. Each confirmed serving is one dot on the plan and one
+panel opened from it; there is no separate list. A Cantina may have more than
+one provider: each provider is a serving, and the Cantina opens one dot and
+one panel for each. The panels of a split Cantina share the house-title
+heading and differ in their provider line and sentence. Where the panel names
+no provider and carries the wine-list sentence, the dot is a bordeaux seal
+with a wine glass; a serving whose confirmed provider serves beer carries a
+bordeaux disc with a beer glass; every other dot stays plain. The marks state
+what visitors find inside one serving — not a kind of Cantina, and not a
+count. The Mappa states
 no count of Cantine, no route order, no title the Comitato has not confirmed and
 no price. Do not infer a number, a menu, a vendor, a duration or a price from the
 term: none of those is decided.
+
+## Provider
+
+The event's partner who serves at a Cantina or at the piazzale. The host family
+who keeps the cellar is a different thing and is never named. A provider is
+confirmed by the Comitato and appears on the panel's provider line — its own
+paragraph under the house title, one name per line, never joined to the food.
+A Cantina may have more than one provider: each is a serving, with its own dot
+and panel under the Cantina's house title.
 
 ## Cassa
 
@@ -125,13 +142,17 @@ and the verified street `Corso Trieste` as labels. The ten Comitato-confirmed
 Cantine and the `Piazzale della chiesa` — the little square at the church's
 foot, where the Pro Loco serves arrosticini, panini con salsiccia and hot
 dog — are bordeaux dots, the page's only bordeaux marks, and each dot is a
-button that opens the place's panel, carrying its name (a Cantina's house
-title, or the piazzale's), the provider where one is confirmed, and a
-sentence on what visitors find inside. Four of those dots — the Cantine whose
+button that opens the serving's panel, carrying the place's name (a Cantina's
+house title, or the piazzale's), the provider where one is confirmed, and a
+sentence on what visitors find inside. A Cantina with two confirmed providers
+opens two dots under the same house title: both are joined to the Cantina's
+true point by a gold hairline, and their panels share the heading and differ
+in their provider line and sentence. Four of the dots — the Cantine whose
 panel confirms only wine — are larger bordeaux seals with a cream wine glass
-knocked out of them; the other seven keep the plain ring and dot. A seal is
-still an entry: it opens the same panel, takes the same focus and blooms the
-same ring, and it prints no count. Two Casse are gold marks that name
+knocked out of them; the Palaterra serving at `Quissi de Callaru` is a
+bordeaux disc with a cream beer glass; the other seven keep the plain ring and
+dot. A seal and the beer disc are still entries: they open a panel, take the
+same focus and bloom the same ring, and print no count. Two Casse are gold marks that name
 themselves and open nothing. Two Bagni are the Mappa's third class: bronze
 circles around the two-figure WC sign and the wheelchair, pictograms that name
 themselves to a screen reader, carry no visible word, open nothing and bloom no
@@ -142,9 +163,9 @@ drawing. The marks stand at the plan's real positions, and where a dot must
 step aside for a thumb a gold hairline joins it to its true position; the
 hairline is not a route and carries no arrow. A facility mark uses the same
 idiom in bronze: it stands on the building it serves, clear of the labels, and
-a hairline joins any displaced sign to its point. The Mappa claims places, not
-an order, and names no count, no number, no route and no entry the Comitato has
-not confirmed. Capitalise when naming the chapter (`la Mappa del Borgo`); the
+a hairline joins any displaced sign to its point. The Mappa claims servings,
+not an order, and names no count, no number, no route and no entry the Comitato
+has not confirmed. Capitalise when naming the chapter (`la Mappa del Borgo`); the
 page prose does not use the term.
 
 ## Turania (RI)

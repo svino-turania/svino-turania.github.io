@@ -6,6 +6,8 @@
   its panel, but not its single form: four dots gain a size and a glyph);
   ADR-0024 (the bloom's ring follows the mark's size); ADR-0027 (the wine-list
   promise gains a mark on the plan; the panels stand unchanged)
+- **Amended by:** ADR-0033 (the plan gains a twelfth dot — a split serving — and
+  a second 22 px disc with a beer glass; the four seals and their rule stand)
 - **Related:** ADR-0023, ADR-0030, `GLOSSARY.md` (*Cantina*, *Mappa del
   Borgo*), README (*Composition*, *Editorial workflow*, *Content policy*,
   *Tests*), `index.html`, `assets/css/style.css`, `tests/site.test.mjs`

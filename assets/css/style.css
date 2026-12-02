@@ -1538,6 +1538,46 @@
   }
 
   /*
+   * Il servizio che serve birra: lo stesso disco bordeaux da 22 px, col
+   * boccale Material `sports_bar` di crema dentro. È una classe sua, non il
+   * sigillo del vino — il segno dice «birra», non «solo vino» — ma prende la
+   * stessa ricetta: riempimento, glifo, bronzo del passaggio e del focus,
+   * bersaglio da 44 px e nessuna parola. La ricetta è ripetuta invece di
+   * raggruppare i selettori perché il foglio non ha un passo di build e il
+   * sigillo e il disco si leggono, nei test, come regole separate.
+   */
+  .mappa__dot--beer {
+    --disc-size: 22px;
+    --disc-glyph: 16px;
+  }
+
+  .mappa__dot--beer .mappa__dot-mark {
+    display: grid;
+    place-items: center;
+    inline-size: var(--disc-size);
+    block-size: var(--disc-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .mappa__dot--beer .mappa__dot-mark::after {
+    content: none;
+  }
+
+  .mappa__dot--beer .mappa__dot-mark svg {
+    display: block;
+    inline-size: var(--disc-glyph);
+    block-size: var(--disc-glyph);
+    color: var(--surface);
+  }
+
+  .mappa__dot--beer:hover .mappa__dot-mark,
+  .mappa__dot--beer:focus-visible .mappa__dot-mark {
+    background: var(--link-hover);
+  }
+
+  /*
    * La cantina si apre in un dialogo nativo: carta di crema, inchiostro
    * bordeaux, filo d'oro. È la pagina, non una scheda: nessuna ombra, nessun
    * angolo tondo. Il pannello usa il margine della pagina e non supera il
@@ -2849,6 +2889,15 @@
         --bloom-scale: 2;
         inline-size: var(--seal-size);
         block-size: var(--seal-size);
+      }
+
+      /* Il disco della birra è largo quanto il sigillo: il suo anello parte
+         dal bordo del disco e si ferma sul bersaglio da 44 px, come quello del
+         sigillo. Fioritura, sfalsamento e colore non cambiano. */
+      .mappa__dot--beer .mappa__dot-mark::before {
+        --bloom-scale: 2;
+        inline-size: var(--disc-size);
+        block-size: var(--disc-size);
       }
 
       /*

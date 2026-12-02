@@ -95,7 +95,7 @@
          accoppiarsi al foglio precedente che il browser tiene per dieci
          minuti. Dopo ogni modifica a style.css, ristampare qui: il test lo
          impone. Vedi ADR-0029. -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=ac9caa92b1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=90f26296df">
   </head>
   <body>
     <!--
@@ -317,14 +317,20 @@
           pannello non nomina un provider e porta la promessa della lista dei
           vini, il punto è un sigillo: un disco da 22 px col bicchiere Material
           `wine_bar` di crema dentro. Il segno dice «solo vino», non «cibo»:
-          `Quissi de Brunetto`, con Da Tobia, resta un punto semplice. Non
-          porta parola, legenda né conteggio: il pannello spiega il segno.
+          `Quissi de Brunetto`, con Da Tobia, resta un punto semplice. Dove il
+          provider confermato serve birra, il punto è lo stesso disco bordeaux
+          col boccale Material `sports_bar`, in una classe sua: è il servizio di
+          Palaterra a `Quissi de Callaru`. Nessun segno porta parola, legenda né
+          conteggio: il pannello spiega il segno.
 
           COME SI SPOSTA UN PUNTO: --x e --y in percentuale sono il punto vero
           sul piano; --nudge-x e --nudge-y, in pixel, sono lo scostamento del
           bersaglio da 44 px quando due anelli si toccherebbero, e il filo
-          d'oro dentro il punto unisce l'anello al punto vero. --bloom è il
-          passo della fioritura: il posto del punto nell'ordine del piano, da 0.
+          d'oro dentro il punto unisce l'anello al punto vero. La regola è il
+          tetto di 18 px; la Cantina divisa è l'eccezione dichiarata, perché i
+          suoi due punti partono dallo stesso punto vero e devono restare
+          abbastanza distanti da non coprirsi a vicenda. --bloom è il passo
+          della fioritura: il posto del punto nell'ordine del piano, da 0.
           COME SI AGGIUNGE UNA VOCE: un <button> qui con
           data-dialog="<id>-dialog", il proprio --bloom e un <dialog> con lo
           stesso id; i dialoghi sono l'unica voce della Mappa, e una voce è una
@@ -370,9 +376,10 @@
                 di Google, ricolorate con currentColor e per il resto
                 invariate: Material Icons, Apache License 2.0
                 (docs/licenses/Apache-2.0.txt). Lo stesso vale per il
-                bicchiere `wine_bar` dei sigilli: nessuna nuova licenza. Il
-                bicchiere si ripete quattro volte, una per sigillo: la pagina
-                non ha un passo di build che lo condivida.
+                bicchiere `wine_bar` dei sigilli e per il boccale `sports_bar`
+                del servizio di birra: nessuna nuova licenza. Il bicchiere si
+                ripete quattro volte, una per sigillo, e il boccale una volta:
+                la pagina non ha un passo di build che li condivida.
               -->
               <span class="mappa__bagno" role="img" aria-label="Bagno" style="--x: 50.78%; --y: 47.44%; --sign-x: 17; --sign-y: -17">
                 <span class="mappa__leader" aria-hidden="true"></span>
@@ -404,11 +411,19 @@
                 alterna gli scostamenti laterali (santu -16, ammazzatora +3,
                 brunetto +11, macellaru -5), così gli anelli non si coprono; il
                 filo d'oro di ogni anello scostato torna al punto vero. Il tetto
-                è 18 px per anello: a 280 px la piazza (Casianu, Enzo, Callaru,
-                quasi allineati) non può dare 44 px esatti fra due centri —
-                7,32 + 36 = 43,32 al massimo — ed è per questo che i divari
-                stretti si fermano poco sopra 41. Nessun punto si muove più di
-                18 px.
+                è 18 px per anello: a 280 px la piazza (Casianu ed Enzo, quasi
+                allineati) non può dare 44 px esatti fra due centri — 7,32 + 36
+                = 43,32 al massimo — ed è per questo che i divari stretti si
+                fermano poco sopra 41.
+
+                LA CANTINA DIVISA: i due punti di Quissi de Callaru partono
+                dallo stesso punto vero (54,04%/49,44%) e sono l'eccezione al
+                tetto. 7 Capocce si scosta di 30 px a est, Palaterra di 12/29 px
+                a sud-est: i loro centri distano 34,1 px, più dei 22 px del
+                raggio del bersaglio, così nessuno dei due copre il centro
+                dell'altro. Entrambi portano il filo d'oro; il disco della birra
+                si tiene a 44,7 px dal piazzale e a 33,9 px dall'ammazzatora,
+                senza toccarne i segni.
               -->
               <button type="button" class="mappa__dot" data-dialog="cantina-medecu-dialog" aria-controls="cantina-medecu-dialog" aria-labelledby="cantina-medecu-dialog-title" style="--x: 35.41%; --y: 29.05%; --bloom: 0">
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
@@ -425,18 +440,36 @@
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
-              <button type="button" class="mappa__dot" data-dialog="cantina-callaru-dialog" aria-controls="cantina-callaru-dialog" aria-labelledby="cantina-callaru-dialog-title" style="--x: 54.04%; --y: 49.44%; --nudge-x: 16; --nudge-y: 7; --bloom: 3">
+              <!--
+                LA CANTINA DIVISA: Quissi de Callaru ha due provider confermati,
+                e apre due servizi — due punti e due pannelli sotto lo stesso
+                titolo di casa. Entrambi partono dallo stesso punto vero del
+                piano e il filo d'oro li riporta; per questo si scostano oltre i
+                18 px dei punti singoli, abbastanza che il bersaglio da 44 px
+                dell'uno non copra il centro dell'altro. Il servizio di birra
+                veste il disco bordeaux col boccale Material `sports_bar`, non
+                il sigillo del vino.
+              -->
+              <button type="button" class="mappa__dot" data-dialog="cantina-callaru-capocce-dialog" aria-controls="cantina-callaru-capocce-dialog" aria-labelledby="cantina-callaru-capocce-dialog-title cantina-callaru-capocce-dialog-provider" style="--x: 54.04%; --y: 49.44%; --nudge-x: 30; --nudge-y: 0; --bloom: 3">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
-              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-santuccella-dialog" aria-controls="cantina-santuccella-dialog" aria-labelledby="cantina-santuccella-dialog-title" style="--x: 61.21%; --y: 75.24%; --bloom: 4">
+              <button type="button" class="mappa__dot mappa__dot--beer" data-dialog="cantina-callaru-palaterra-dialog" aria-controls="cantina-callaru-palaterra-dialog" aria-labelledby="cantina-callaru-palaterra-dialog-title cantina-callaru-palaterra-dialog-provider" style="--x: 54.04%; --y: 49.44%; --nudge-x: 12; --nudge-y: 29; --bloom: 4">
+                <span class="mappa__leader" aria-hidden="true"></span>
+                <span class="mappa__dot-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M19 9h-1.56C17.79 8.41 18 7.73 18 7c0-2.21-1.79-4-4-4c-0.34 0-0.66 0.05-0.98 0.13C12.2 2.45 11.16 2.02 10 2.02 c-1.89 0-3.51 1.11-4.27 2.71C4.15 5.26 3 6.74 3 8.5c0 1.86 1.28 3.41 3 3.86L6 21h11v-2h2c1.1 0 2-0.9 2-2v-6C21 9.9 20.1 9 19 9z M7 10.5c-1.1 0-2-0.9-2-2c0-0.85 0.55-1.6 1.37-1.88l0.8-0.27l0.36-0.76C8 4.62 8.94 4.02 10 4.02c0.79 0 1.39 0.35 1.74 0.65 l0.78 0.65c0 0 0.64-0.32 1.47-0.32c1.1 0 2 0.9 2 2c0 0-3 0-3 0C9.67 7 9.15 10.5 7 10.5z M19 17h-2v-6h2V17z"/>
+                  </svg>
+                </span>
+              </button>
+              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-santuccella-dialog" aria-controls="cantina-santuccella-dialog" aria-labelledby="cantina-santuccella-dialog-title" style="--x: 61.21%; --y: 75.24%; --bloom: 5">
                 <span class="mappa__dot-mark" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
                     <path d="M6 3l0 6c0 2.97 2.16 5.43 5 5.91V19H8v2h8v-2h-3v-4.09c2.84-.48 5-2.94 5-5.91l0-6H6z M16 8H8l0-3h8C16 5 16 8 16 8z"/>
                   </svg>
                 </span>
               </button>
-              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-macellaru-dialog" aria-controls="cantina-macellaru-dialog" aria-labelledby="cantina-macellaru-dialog-title" style="--x: 47.43%; --y: 72.24%; --nudge-x: -5; --nudge-y: 16; --bloom: 5">
+              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-macellaru-dialog" aria-controls="cantina-macellaru-dialog" aria-labelledby="cantina-macellaru-dialog-title" style="--x: 47.43%; --y: 72.24%; --nudge-x: -5; --nudge-y: 16; --bloom: 6">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
@@ -444,19 +477,19 @@
                   </svg>
                 </span>
               </button>
-              <button type="button" class="mappa__dot" data-dialog="cantina-brunetto-dialog" aria-controls="cantina-brunetto-dialog" aria-labelledby="cantina-brunetto-dialog-title" style="--x: 47.42%; --y: 68.00%; --nudge-x: 11; --nudge-y: -5; --bloom: 6">
+              <button type="button" class="mappa__dot" data-dialog="cantina-brunetto-dialog" aria-controls="cantina-brunetto-dialog" aria-labelledby="cantina-brunetto-dialog-title" style="--x: 47.42%; --y: 68.00%; --nudge-x: 11; --nudge-y: -5; --bloom: 7">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
-              <button type="button" class="mappa__dot" data-dialog="cantina-ammazzatora-dialog" aria-controls="cantina-ammazzatora-dialog" aria-labelledby="cantina-ammazzatora-dialog-title" style="--x: 45.18%; --y: 60.06%; --nudge-x: 3; --nudge-y: -12; --bloom: 7">
+              <button type="button" class="mappa__dot" data-dialog="cantina-ammazzatora-dialog" aria-controls="cantina-ammazzatora-dialog" aria-labelledby="cantina-ammazzatora-dialog-title" style="--x: 45.18%; --y: 60.06%; --nudge-x: 3; --nudge-y: -12; --bloom: 8">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
-              <button type="button" class="mappa__dot" data-dialog="cantina-santu-dialog" aria-controls="cantina-santu-dialog" aria-labelledby="cantina-santu-dialog-title" style="--x: 37.07%; --y: 57.35%; --nudge-x: -16; --nudge-y: 0; --bloom: 8">
+              <button type="button" class="mappa__dot" data-dialog="cantina-santu-dialog" aria-controls="cantina-santu-dialog" aria-labelledby="cantina-santu-dialog-title" style="--x: 37.07%; --y: 57.35%; --nudge-x: -16; --nudge-y: 0; --bloom: 9">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
-              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-gabriele-dialog" aria-controls="cantina-gabriele-dialog" aria-labelledby="cantina-gabriele-dialog-title" style="--x: 27.65%; --y: 44.30%; --nudge-x: -11; --nudge-y: 7; --bloom: 9">
+              <button type="button" class="mappa__dot mappa__dot--seal" data-dialog="cantina-gabriele-dialog" aria-controls="cantina-gabriele-dialog" aria-labelledby="cantina-gabriele-dialog-title" style="--x: 27.65%; --y: 44.30%; --nudge-x: -11; --nudge-y: 7; --bloom: 10">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
@@ -464,7 +497,7 @@
                   </svg>
                 </span>
               </button>
-              <button type="button" class="mappa__dot" data-dialog="piazzale-della-chiesa-dialog" aria-controls="piazzale-della-chiesa-dialog" aria-labelledby="piazzale-della-chiesa-dialog-title" style="--x: 49.40%; --y: 53.50%; --nudge-x: -11; --nudge-y: -14; --bloom: 10">
+              <button type="button" class="mappa__dot" data-dialog="piazzale-della-chiesa-dialog" aria-controls="piazzale-della-chiesa-dialog" aria-labelledby="piazzale-della-chiesa-dialog-title" style="--x: 49.40%; --y: 53.50%; --nudge-x: -11; --nudge-y: -14; --bloom: 11">
                 <span class="mappa__leader" aria-hidden="true"></span>
                 <span class="mappa__dot-mark" aria-hidden="true"></span>
               </button>
@@ -488,7 +521,7 @@
         </figure>
 
         <!--
-          SENZA JAVASCRIPT: gli undici dialoghi sono le sole voci della Mappa, ma da
+          SENZA JAVASCRIPT: i dodici dialoghi sono le sole voci della Mappa, ma da
           chiusi non si vedono. Questo foglio li fa scorrere sotto il piano,
           uno dopo l'altro, con la spaziatura della pagina e un filo d'oro fra
           l'uno e l'altro; i punti, che senza script non aprono nulla, e
@@ -546,11 +579,12 @@
           il piano ora colloca.
 
           IL PROVIDER è un paragrafo suo, presente solo dove il Comitato ne ha
-          confermato uno; due nomi stanno su due righe, pari, senza separatore e
-          senza graduatoria. Lo stile è quello delle etichette stampate della
-          pagina: sans, maiuscolo per CSS, gradino più piccolo, inchiostro
-          spento. Senza provider il paragrafo manca del tutto: nessun trattino,
-          nessuna parola generica.
+          confermato uno, un nome per pannello. Dove una Cantina ha due
+          provider, ognuno apre il suo servizio con il suo punto e il suo
+          pannello sotto lo stesso titolo di casa. Lo stile è quello delle
+          etichette stampate della pagina: sans, maiuscolo per CSS, gradino più
+          piccolo, inchiostro spento. Senza provider il paragrafo manca del
+          tutto: nessun trattino, nessuna parola generica.
 
           LA FRASE parla in seconda persona plurale come «Vi aspettiamo», e
           dice solo ciò che il Comitato ha confermato: nessun prezzo, orario,
@@ -583,10 +617,20 @@
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
         </dialog>
 
-        <dialog class="mappa__dialog" id="cantina-callaru-dialog" aria-labelledby="cantina-callaru-dialog-title">
-          <h3 class="mappa__dialog-title" id="cantina-callaru-dialog-title">Quissi de Callaru</h3>
-          <p class="mappa__dialog-provider">La Forcella - 7 Capocce<br>Palaterra</p>
-          <p class="mappa__dialog-sentence">Gustate ravioli al tartufo e birra artigianale, per una pausa che sa di festa.</p>
+        <!-- LA CANTINA DIVISA: due servizi, due pannelli, lo stesso titolo di
+             casa. Ogni punto nomina il titolo e il proprio provider, così i due
+             comandi si distinguono nel nome accessibile. -->
+        <dialog class="mappa__dialog" id="cantina-callaru-capocce-dialog" aria-labelledby="cantina-callaru-capocce-dialog-title cantina-callaru-capocce-dialog-provider">
+          <h3 class="mappa__dialog-title" id="cantina-callaru-capocce-dialog-title">Quissi de Callaru</h3>
+          <p class="mappa__dialog-provider" id="cantina-callaru-capocce-dialog-provider">La Forcella - 7 Capocce</p>
+          <p class="mappa__dialog-sentence">Assaggiate i ravioli al tartufo. Un momento da condividere.</p>
+          <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
+        </dialog>
+
+        <dialog class="mappa__dialog" id="cantina-callaru-palaterra-dialog" aria-labelledby="cantina-callaru-palaterra-dialog-title cantina-callaru-palaterra-dialog-provider">
+          <h3 class="mappa__dialog-title" id="cantina-callaru-palaterra-dialog-title">Quissi de Callaru</h3>
+          <p class="mappa__dialog-provider" id="cantina-callaru-palaterra-dialog-provider">Palaterra</p>
+          <p class="mappa__dialog-sentence">Gustate la birra artigianale, per una pausa che sa di festa.</p>
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
         </dialog>
 

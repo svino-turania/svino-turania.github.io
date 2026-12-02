@@ -16,7 +16,9 @@
   marks, the dots take the plan’s positions and the `Posizione indicativa`
   caveat leaves the panels); ADR-0031 (the comune joins the plan’s place
   labels); ADR-0032 (four dots become bordeaux seals with a wine glass; the
-  dots keep their role, target, leader and panel)
+  dots keep their role, target, leader and panel); ADR-0033 (one Cantina opens
+  two dots from the same true point under one house title; the dots keep their
+  role, target, leader and panel)
 - **Related:** ADR-0003, ADR-0010, ADR-0014, ADR-0019, `GLOSSARY.md` (*Mappa del
   Borgo*, *Cantina*), README (*Composition*, *Motion*, *Editor workflow*,
   *Search visibility*, *Content policy*, *Tests*), `index.html`,

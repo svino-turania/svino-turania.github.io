@@ -60,6 +60,15 @@ const WINE_LIST_SENTENCE =
 const WINE_BAR_PATH =
   'M6 3l0 6c0 2.97 2.16 5.43 5 5.91V19H8v2h8v-2h-3v-4.09c2.84-.48 5-2.94 5-5.91l0-6H6z M16 8H8l0-3h8C16 5 16 8 16 8z';
 
+/*
+ * Il boccale del servizio che serve birra è Google's Material Icons
+ * `sports_bar`, anch'esso preso invariato e riempito con `currentColor`: le
+ * virgole sono portate a spazi, come per il bicchiere. La stessa licenza
+ * Apache 2.0 lo copre.
+ */
+const SPORTS_BAR_PATH =
+  'M19 9h-1.56C17.79 8.41 18 7.73 18 7c0-2.21-1.79-4-4-4c-0.34 0-0.66 0.05-0.98 0.13C12.2 2.45 11.16 2.02 10 2.02 c-1.89 0-3.51 1.11-4.27 2.71C4.15 5.26 3 6.74 3 8.5c0 1.86 1.28 3.41 3 3.86L6 21h11v-2h2c1.1 0 2-0.9 2-2v-6C21 9.9 20.1 9 19 9z M7 10.5c-1.1 0-2-0.9-2-2c0-0.85 0.55-1.6 1.37-1.88l0.8-0.27l0.36-0.76C8 4.62 8.94 4.02 10 4.02c0.79 0 1.39 0.35 1.74 0.65 l0.78 0.65c0 0 0.64-0.32 1.47-0.32c1.1 0 2 0.9 2 2c0 0-3 0-3 0C9.67 7 9.15 10.5 7 10.5z M19 17h-2v-6h2V17z';
+
 const PHOTO_ALT =
   "Interno di una cantina scavata nella roccia: soffitto e pareti di pietra grezza, una lampadina nuda appesa a un filo, damigiane di vetro anche dentro cesti di vimini, una botte coricata e un grande tino chiaro con il coperchio; un palo di legno regge la volta.";
 
@@ -5842,15 +5851,34 @@ const MAPPA_ENTRIES = Object.freeze([
     y: '42.07%',
     nudge: { dx: -16, dy: -8 },
   },
+  /*
+   * La Cantina con due provider confermati apre due servizi: due punti e due
+   * pannelli sotto lo stesso titolo di casa. Il punto di 7 Capocce resta
+   * l'anello semplice; quello di Palaterra è il disco bordeaux con il boccale
+   * di birra. Entrambi si legano allo stesso punto vero del piano con un filo
+   * d'oro, e per questo lo scostamento supera il tetto dei 18 px.
+   */
   {
-    id: 'cantina-callaru',
+    id: 'cantina-callaru-capocce',
     name: 'Quissi de Callaru',
-    providers: ['La Forcella - 7 Capocce', 'Palaterra'],
-    sentence:
-      'Gustate ravioli al tartufo e birra artigianale, per una pausa che sa di festa.',
+    providers: ['La Forcella - 7 Capocce'],
+    sentence: 'Assaggiate i ravioli al tartufo. Un momento da condividere.',
     x: '54.04%',
     y: '49.44%',
-    nudge: { dx: 16, dy: 7 },
+    nudge: { dx: 30, dy: 0 },
+    split: true,
+  },
+  {
+    id: 'cantina-callaru-palaterra',
+    name: 'Quissi de Callaru',
+    providers: ['Palaterra'],
+    sentence:
+      'Gustate la birra artigianale, per una pausa che sa di festa.',
+    x: '54.04%',
+    y: '49.44%',
+    nudge: { dx: 12, dy: 29 },
+    split: true,
+    beer: true,
   },
   {
     id: 'cantina-santuccella',
@@ -5934,8 +5962,25 @@ const panelIsWineOnly = (document, id) => {
   );
   return provider === null && sentence === WINE_LIST_SENTENCE;
 };
+/*
+ * Il disco da 22 px è del sigillo del vino e del servizio che serve birra;
+ * ogni altro punto è l'anello da 13 px. Il raggio è quello del segno visibile,
+ * non del bersaglio da 44 px.
+ */
 const markRadius = (document, entry) =>
-  panelIsWineOnly(document, entry.id) ? 11 : 6.5;
+  panelIsWineOnly(document, entry.id) || entry.beer ? 11 : 6.5;
+
+/*
+ * Il servizio diviso nomina anche il provider nel nome accessibile: il titolo
+ * di casa è lo stesso nei due pannelli, quindi il provider è ciò che distingue
+ * i due comandi. Gli altri punti restano intitolati dal solo titolo.
+ */
+const entryLabelledBy = (entry) =>
+  entry.split
+    ? `${entry.id}-dialog-title ${entry.id}-dialog-provider`
+    : `${entry.id}-dialog-title`;
+const entryAccessibleName = (entry) =>
+  entry.split ? `${entry.name} ${entry.providers[0]}` : entry.name;
 
 /*
  * Un pictogramma Material: decorativo, riempito con currentColor, senza testo
@@ -5995,9 +6040,9 @@ const MAPPA_BAGNI = Object.freeze([
 ]);
 
 /*
- * The names in a provider paragraph, in reading order. Two providers stack on
- * two lines in the same paragraph, joined by a <br> with no separator and no
- * order the Comitato did not give, so the line break is the only split.
+ * The names in a provider paragraph, in reading order. A serving names one
+ * provider on one line, so the parser still reads a <br> as a split: a stray
+ * line break would show up as an extra name in the list.
  */
 const providerNames = (paragraph) => {
   if (!paragraph) {
@@ -6073,6 +6118,10 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
     (text.match(new RegExp(`(?:^|\\s)${quote(value)}(?=\\s|$)`, 'g')) ?? []).length;
   const sentenceCount = (sentence) =>
     MAPPA_ENTRIES.filter((entry) => entry.sentence === sentence).length;
+  // Il titolo di casa si ripete su ogni servizio della Cantina divisa: il
+  // conteggio atteso è il numero di voci che lo portano, non sempre uno.
+  const nameCount = (name) =>
+    MAPPA_ENTRIES.filter((entry) => entry.name === name).length;
   dialogs.forEach((dialog, index) => {
     const expected = MAPPA_ENTRIES[index];
     assert.equal(
@@ -6092,8 +6141,8 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
     );
     assert.equal(
       count(expected.name),
-      1,
-      `il titolo ${expected.id} compare più di una volta: i dialoghi sono l’unica voce`,
+      nameCount(expected.name),
+      `il titolo ${expected.id} compare fuori dai dialoghi: i dialoghi sono l’unica voce`,
     );
     assert.equal(
       count(expected.sentence),
@@ -6153,8 +6202,8 @@ test('le intestazioni, i provider e le frasi della Mappa sono, in ordine, quelli
   const dots = [...section.querySelectorAll('button.mappa__dot')];
   assert.deepEqual(
     dots.map((dot) => dot.getAttribute('aria-labelledby')),
-    MAPPA_ENTRIES.map((entry) => `${entry.id}-dialog-title`),
-    'i punti non sono nominati, in ordine, dalle intestazioni del piano',
+    MAPPA_ENTRIES.map(entryLabelledBy),
+    'i punti non sono nominati, in ordine, dal titolo e dal provider del piano',
   );
 });
 
@@ -6198,8 +6247,8 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     );
     assert.equal(
       pin.getAttribute('aria-labelledby'),
-      `${expected.id}-dialog-title`,
-      `il punto ${expected.id} non è intitolato dall'intestazione del suo dialogo`,
+      entryLabelledBy(expected),
+      `il punto ${expected.id} non è intitolato dal titolo e dal provider del suo dialogo`,
     );
     const heading = document.getElementById(`${expected.id}-dialog-title`);
     assert.ok(heading, `manca l'intestazione che nomina il punto ${expected.id}`);
@@ -6210,7 +6259,7 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     );
     assert.equal(
       normalize(accessibleName(document, pin)),
-      expected.name,
+      entryAccessibleName(expected),
       `il punto ${expected.id} non ha il nome accessibile della voce`,
     );
     assert.equal(
@@ -6221,10 +6270,13 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     /*
      * Il sigillo del vino: un punto è un sigillo se e solo se il suo pannello
      * non nomina un provider e porta la promessa della lista dei vini. Il
-     * bicchiere è decorativo e riempito con currentColor, come i pictogrammi
-     * dei Bagni: non aggiunge una parola, un nome accessibile o un focus.
+     * servizio che serve birra porta invece un disco bordeaux con il boccale:
+     * una classe sua, non quella del sigillo. Entrambi i glifi sono decorativi
+     * e riempiti con currentColor, come i pictogrammi dei Bagni: non
+     * aggiungono una parola, un nome accessibile o un focus.
      */
     const isSeal = panelIsWineOnly(document, expected.id);
+    const isBeer = Boolean(expected.beer);
     assert.ok(
       pin.classList.contains('mappa__dot'),
       `il punto ${expected.id} non è più un punto: il sigillo veste il segno, non cambia il comando`,
@@ -6234,32 +6286,39 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
       isSeal,
       `il punto ${expected.id} non porta il sigillo che il suo pannello chiede`,
     );
+    assert.equal(
+      pin.classList.contains('mappa__dot--beer'),
+      isBeer,
+      `il punto ${expected.id} non porta il disco della birra che il suo pannello chiede`,
+    );
     const glyphs = [...pin.querySelectorAll('svg')];
     assert.equal(
       glyphs.length,
-      isSeal ? 1 : 0,
+      isSeal || isBeer ? 1 : 0,
       isSeal
         ? `il sigillo ${expected.id} non porta il bicchiere`
-        : `il punto ${expected.id} porta un bicchiere pur servendo altro`,
+        : isBeer
+          ? `il disco ${expected.id} non porta il boccale`
+          : `il punto ${expected.id} porta un pictogramma pur servendo altro`,
     );
-    if (isSeal) {
+    if (isSeal || isBeer) {
       const [glyph] = glyphs;
       assert.equal(
         glyph.closest('.mappa__dot-mark'),
         pin.querySelector('.mappa__dot-mark'),
-        `il bicchiere di ${expected.id} non sta nel suo segno`,
+        `il pictogramma di ${expected.id} non sta nel suo segno`,
       );
-      assertMaterialGlyph(glyph, `il bicchiere di ${expected.id}`);
+      assertMaterialGlyph(glyph, `il pictogramma di ${expected.id}`);
       const paths = [...glyph.querySelectorAll('path')];
       assert.equal(
         paths.length,
         1,
-        `il bicchiere di ${expected.id} non è l'icona Material wine_bar`,
+        `il pictogramma di ${expected.id} non è l'icona Material attesa`,
       );
       assert.equal(
         paths[0].getAttribute('d'),
-        WINE_BAR_PATH,
-        `il bicchiere di ${expected.id} è una forma ridisegnata invece di wine_bar`,
+        isSeal ? WINE_BAR_PATH : SPORTS_BAR_PATH,
+        `il pictogramma di ${expected.id} è una forma ridisegnata invece dell'icona Material`,
       );
     }
     /*
@@ -6282,17 +6341,36 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
       assert.equal(Number(authoredX), nx, `il punto ${expected.id} non è scostato alla x scritta`);
       assert.equal(Number(authoredY), ny, `il punto ${expected.id} non è scostato alla y scritta`);
     }
-    assert.ok(
-      Math.hypot(nx, ny) <= 18,
-      `il punto ${expected.id} si scosta oltre i 18 px`,
-    );
+    /*
+     * Il tetto degli 18 px è la regola dei punti singoli. Il servizio diviso
+     * è l'eccezione dichiarata: i due punti partono dallo stesso punto vero e
+     * devono restare abbastanza distanti che il bersaglio da 44 px dell'uno
+     * non copra il centro dell'altro, e per questo si scostano di più.
+     */
+    if (expected.split) {
+      assert.ok(
+        Math.hypot(nx, ny) > 18,
+        `il punto ${expected.id} non si scosta abbastanza dallo stesso punto vero`,
+      );
+      assert.ok(
+        Math.hypot(nx, ny) <= 40,
+        `il punto ${expected.id} si allontana troppo dal suo punto vero`,
+      );
+    } else {
+      assert.ok(
+        Math.hypot(nx, ny) <= 18,
+        `il punto ${expected.id} si scosta oltre i 18 px`,
+      );
+    }
     const px = Number.parseFloat(x);
     const py = Number.parseFloat(y);
     assert.ok(
       px > 0 && px < 100 && py > 0 && py < 100,
       `il punto ${expected.id} cade fuori dal piano`,
     );
-    spots.push(`${x}/${y}`);
+    // La posizione finale, scostamento compreso: i due servizi della Cantina
+    // divisa partono dallo stesso punto vero e restano due segnaposto distinti.
+    spots.push(`${x}+${nx}px/${y}+${ny}px`);
     assert.ok(
       document.getElementById(`${expected.id}-dialog`),
       `manca il dialogo ${expected.id}-dialog`,
@@ -6302,6 +6380,28 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     new Set(spots).size,
     MAPPA_ENTRIES.length,
     'due punti cadono sullo stesso posto: le posizioni sono segnaposto distinti',
+  );
+
+  /*
+   * Lo scostamento non è una scusa per far cadere due voci sullo stesso punto
+   * vero: l'unica coppia che condivide la posizione del piano è quella
+   * dichiarata della Cantina divisa. Ogni altra voce ha un punto suo.
+   */
+  const truePoints = MAPPA_ENTRIES.map((entry) => `${entry.x}/${entry.y}`);
+  const sharedPoints = [
+    ...new Set(truePoints.filter((point, index) => truePoints.indexOf(point) !== index)),
+  ];
+  assert.deepEqual(
+    sharedPoints,
+    ['54.04%/49.44%'],
+    'due voci non dichiarate condividono il punto vero del piano',
+  );
+  assert.deepEqual(
+    MAPPA_ENTRIES.filter((entry) => `${entry.x}/${entry.y}` === sharedPoints[0])
+      .map((entry) => entry.id)
+      .sort(),
+    ['cantina-callaru-capocce', 'cantina-callaru-palaterra'],
+    'la coppia che condivide il punto vero non è quella della Cantina divisa',
   );
 
   // The dialogs are the only entries: the old list ids are gone, and each
@@ -6370,7 +6470,7 @@ test('ogni anello scostato è legato al suo punto vero da un filo, e solo lui', 
     assert.equal(style.match(/--nudge-y:\s*(-?\d+)/)?.[1], String(ny));
   });
 
-  // Il filo è solo di chi si scosta: nove anelli su undici.
+  // Il filo è solo di chi si scosta: dieci anelli su dodici.
   assert.equal(
     document.querySelectorAll('.mappa__dot .mappa__leader').length,
     displaced.length,
@@ -6468,8 +6568,8 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
     assert.ok(heading, `il dialogo ${expected.id} non ha il titolo`);
     assert.equal(
       dialog.getAttribute('aria-labelledby'),
-      heading.id,
-      `il dialogo ${expected.id} non è intitolato dal suo titolo`,
+      entryLabelledBy(expected),
+      `il dialogo ${expected.id} non è intitolato dal titolo e dal provider`,
     );
     assert.equal(
       normalize(heading.textContent),
@@ -6478,7 +6578,7 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
     );
     assert.equal(
       normalize(accessibleName(document, dialog)),
-      expected.name,
+      entryAccessibleName(expected),
       `il dialogo ${expected.id} non è annunciato col nome della voce`,
     );
 
@@ -6503,7 +6603,7 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
         expected.providers,
         `il dialogo ${expected.id} non nomina i provider confermati, alla lettera`,
       );
-      // Two names are equal: one line each, no separator, no rank.
+      // Un servizio nomina un provider solo: nessuna riga si spezza più.
       assert.equal(
         provider.querySelectorAll('br').length,
         Math.max(expected.providers.length - 1, 0),
@@ -6514,6 +6614,15 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
         provider,
         `la riga del provider di ${expected.id} non segue il titolo`,
       );
+      // Il servizio diviso nomina il provider nel nome accessibile, e per
+      // questo il paragrafo porta l'id a cui punta aria-labelledby.
+      if (expected.split) {
+        assert.equal(
+          provider.getAttribute('id'),
+          `${expected.id}-dialog-provider`,
+          `la riga del provider di ${expected.id} non è nominabile dal punto`,
+        );
+      }
     }
     assert.ok(sentence, `il dialogo ${expected.id} non ha la sua frase`);
     assert.equal(
@@ -6557,7 +6666,8 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
     );
   });
 
-  // Seven of the eleven panels name a provider; one — Callaru — names two.
+  // Eight of the twelve panels name a provider; the split Cantina's two panels
+  // name one each, so no provider line breaks any more.
   assert.equal(
     section.querySelectorAll('.mappa__dialog-provider').length,
     withProvider.length,
@@ -6565,12 +6675,12 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
   );
   assert.equal(
     section.querySelectorAll('.mappa__dialog-provider br').length,
-    1,
-    'la riga dei due provider non è l’unica a stare su due righe',
+    0,
+    'la riga del provider sta ancora su due righe',
   );
 });
 
-test('senza JavaScript gli undici dialoghi scorrono sotto il piano, mentre Chiudi e i punti tacciono', () => {
+test('senza JavaScript i dodici dialoghi scorrono sotto il piano, mentre Chiudi e i punti tacciono', () => {
   const document = loadSite();
   const section = document.querySelector('section.mappa');
   const fallback = section.querySelector('noscript');
@@ -6663,7 +6773,7 @@ test('senza JavaScript gli undici dialoghi scorrono sotto il piano, mentre Chiud
   assert.equal(
     order.length,
     MAPPA_ENTRIES.length + 1,
-    'il ripiego non mostra il piano e gli undici dialoghi',
+    'il ripiego non mostra il piano e i dodici dialoghi',
   );
   assert.ok(
     order[0].classList.contains('mappa__board'),
@@ -6671,7 +6781,7 @@ test('senza JavaScript gli undici dialoghi scorrono sotto il piano, mentre Chiud
   );
 });
 
-test('in stampa il piano e gli undici dialoghi si seguono, Chiudi si nasconde e i punti restano segni', () => {
+test('in stampa il piano e i dodici dialoghi si seguono, Chiudi si nasconde e i punti restano segni', () => {
   const document = loadSite();
   const section = document.querySelector('section.mappa');
   const css = stripCssComments(servedStylesheet());
@@ -6872,12 +6982,12 @@ test('il dialogo della Mappa si posa aprendosi e si ritira chiudendosi, e la car
   assert.match(
     fallbackPanel,
     /opacity:\s*1/,
-    'senza JavaScript gli undici dialoghi restano trasparenti',
+    'senza JavaScript i dodici dialoghi restano trasparenti',
   );
   assert.match(
     fallbackPanel,
     /transform:\s*none/,
-    'senza JavaScript gli undici dialoghi restano abbassati',
+    'senza JavaScript i dodici dialoghi restano abbassati',
   );
 });
 
@@ -7021,6 +7131,64 @@ test('i punti della Mappa fioriscono il proprio inchiostro, e la carta resta fer
   );
 });
 
+test('il disco della birra prende la ricetta del sigillo senza esserne il sigillo', () => {
+  const css = stripCssComments(servedStylesheet());
+
+  // Il disco è da 22 px col boccale da 16, riempito del bordeaux del segno.
+  const variables = ruleBodyFor(css, '.mappa__dot--beer');
+  assert.match(variables, /--disc-size:\s*22px/, 'il disco della birra non è da 22 px');
+  assert.match(variables, /--disc-glyph:\s*16px/, 'il boccale della birra non è da 16 px');
+  const mark = ruleBodyFor(css, '.mappa__dot--beer .mappa__dot-mark');
+  assert.match(mark, /inline-size:\s*var\(--disc-size\)/, 'il disco non prende la sua larghezza');
+  assert.match(mark, /block-size:\s*var\(--disc-size\)/, 'il disco non prende la sua altezza');
+  assert.match(mark, /background:\s*var\(--ink\)/, 'il disco non è del bordeaux del segno');
+  assert.match(mark, /border-radius:\s*50%/, 'il disco non è tondo');
+  assert.match(
+    ruleBodyFor(css, '.mappa__dot--beer .mappa__dot-mark::after'),
+    /content:\s*none/,
+    'il punto interno del segno semplice si disegna dentro il disco',
+  );
+  const glyph = ruleBodyFor(css, '.mappa__dot--beer .mappa__dot-mark svg');
+  assert.match(glyph, /inline-size:\s*var\(--disc-glyph\)/, 'il boccale non ha la sua misura');
+  assert.match(glyph, /color:\s*var\(--surface\)/, 'il boccale non è di crema');
+
+  // Il bronzo del passaggio e del focus, e null'altro: il disco non aggiunge
+  // un secondo segno.
+  assert.match(
+    css,
+    /\.mappa__dot--beer:hover \.mappa__dot-mark,\s*\.mappa__dot--beer:focus-visible \.mappa__dot-mark\s*\{[^}]*background:\s*var\(--link-hover\)/s,
+    'il disco della birra non passa al bronzo col passaggio',
+  );
+
+  // La fioritura parte dal bordo del disco e si ferma sul bersaglio da 44 px.
+  const noPreference = atRuleBlocks(
+    css,
+    '@media\\s*\\(prefers-reduced-motion:\\s*no-preference\\)',
+  );
+  const screen = atRuleBlocks(css, '@media\\s+screen\\s*\\{');
+  const motion = css.slice(screen[0].start, screen[0].end + 1);
+  assert.ok(
+    noPreference.some(
+      (outer) => screen[0].start > outer.start && screen[0].end < outer.end,
+    ),
+    'la fioritura del disco sta fuori da no-preference',
+  );
+  const ring = ruleBodyFor(motion, '.mappa__dot--beer .mappa__dot-mark::before');
+  assert.match(ring, /--bloom-scale:\s*2\b/, 'l’anello del disco supera il bersaglio da 44 px');
+  assert.match(ring, /inline-size:\s*var\(--disc-size\)/, 'l’anello del disco non parte dal disco');
+  assert.match(ring, /block-size:\s*var\(--disc-size\)/, 'l’anello del disco non parte dal disco');
+
+  // Il disco è un punto stampato: la regola di stampa dei punti vale anche
+  // per lui, perché il disco è un `.mappa__dot`.
+  const blocks = atRuleBlocks(css, '@media\\s+print\\s*\\{');
+  const print = css.slice(blocks[0].start, blocks[0].end + 1);
+  assert.match(
+    print,
+    /\.mappa__dot\s*\{[^}]*(?:-webkit-)?print-color-adjust:\s*exact/s,
+    'in stampa il disco della birra perde il suo riempimento',
+  );
+});
+
 test('la Mappa non conta, non disegna un percorso e non nomina ciò che non è confermato', () => {
   const document = loadSite();
   const section = document.querySelector('section.mappa');
@@ -7088,6 +7256,25 @@ test('la Mappa non conta, non disegna un percorso e non nomina ciò che non è c
       .classList.contains('mappa__dot--seal'),
     false,
     'Quissi de Brunetto porta il sigillo del vino pur servendo gin e amari',
+  );
+
+  /*
+   * Il disco della birra è suo, non del sigillo: il solo punto che lo porta è
+   * il servizio di Palaterra, e il segno non è quello del bicchiere.
+   */
+  assert.deepEqual(
+    [...section.querySelectorAll('button.mappa__dot--beer')].map((pin) =>
+      pin.getAttribute('data-dialog').replace(/-dialog$/, ''),
+    ),
+    ['cantina-callaru-palaterra'],
+    'il disco della birra non è il solo servizio che serve birra',
+  );
+  assert.equal(
+    document
+      .querySelector('button.mappa__dot[data-dialog="cantina-callaru-palaterra-dialog"]')
+      .classList.contains('mappa__dot--seal'),
+    false,
+    'il servizio della birra porta anche il sigillo del vino',
   );
 });
 
@@ -7178,13 +7365,37 @@ test('a 320 px i bersagli sono separati il più possibile e i divari crescono co
   const dots = [...layer.querySelectorAll('button.mappa__dot')];
   assert.equal(dots.length, MAPPA_ENTRIES.length, 'la Mappa non ha un punto per voce');
 
-  // (a) Il tetto è 18 px per anello, e nessuno lo supera.
+  /*
+   * (a) Il tetto è 18 px per anello singolo, e nessuno lo supera. La Cantina
+   * divisa è l'eccezione dichiarata: i suoi due punti partono dallo stesso
+   * punto vero e devono restare abbastanza distanti che ciascun bersaglio da
+   * 44 px non copra il centro dell'altro.
+   */
   const displacement = Math.max(
-    ...MAPPA_ENTRIES.map(({ nudge }) => Math.hypot(nudge.dx, nudge.dy)),
+    ...MAPPA_ENTRIES.filter(({ split }) => !split).map(({ nudge }) =>
+      Math.hypot(nudge.dx, nudge.dy),
+    ),
   );
   assert.ok(
     displacement <= 18,
     `un anello si scosta di ${displacement.toFixed(2)} px: oltre il tetto di 18`,
+  );
+  const [capocce, palaterra] = [
+    MAPPA_ENTRIES.find(({ id }) => id === 'cantina-callaru-capocce'),
+    MAPPA_ENTRIES.find(({ id }) => id === 'cantina-callaru-palaterra'),
+  ];
+  assert.deepEqual(
+    { x: capocce.x, y: capocce.y },
+    { x: palaterra.x, y: palaterra.y },
+    'i due servizi della Cantina divisa non partono dallo stesso punto vero',
+  );
+  const pairSeparation = Math.hypot(
+    capocce.nudge.dx - palaterra.nudge.dx,
+    capocce.nudge.dy - palaterra.nudge.dy,
+  );
+  assert.ok(
+    pairSeparation > 22,
+    `i bersagli dei due servizi distano ${pairSeparation.toFixed(2)} px: uno copre il centro dell'altro`,
   );
 
   const centres = MAPPA_ENTRIES.map(({ x, y, nudge }) => ({
@@ -7204,7 +7415,12 @@ test('a 320 px i bersagli sono separati il più possibile e i divari crescono co
       ['cantina-ammazzatora', 'cantina-santu'],
       ['piazzale-della-chiesa', 'cantina-casianu'],
       ['piazzale-della-chiesa', 'cantina-ammazzatora'],
-      ['piazzale-della-chiesa', 'cantina-callaru'],
+      // I due servizi della Cantina divisa condividono il punto vero e restano
+      // sotto i 44 px fra loro: è la coppia dichiarata, non uno scontro.
+      ['cantina-callaru-capocce', 'cantina-callaru-palaterra'],
+      // Il disco della birra si scosta verso sud-est, restando vicino
+      // all'ammazzatora senza toccarne il segno.
+      ['cantina-ammazzatora', 'cantina-callaru-palaterra'],
     ].map(([a, b]) => [a, b].sort().join('/')),
   );
 
