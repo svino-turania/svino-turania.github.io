@@ -82,13 +82,14 @@ no price, vintage or denomination is added.
 
 ## Wine type
 
-The colour a wine is served as, printed on the wine list after the producer:
-`Rosso`, `Bianco` or `Rosato`. The source writes the word in sentence case and
-the stylesheet sets it in capitals, in the producer's printed-label register
-behind a mid-dot. The type is the wine's own, not the Comitato's: a
-Montepulciano or a Ripasso is a `Rosso`, a Pecorino a `Bianco`, and a Cerasuolo
-— in Abruzzo, the rosato — a `Rosato`. The vocabulary is closed to those three
-words; a denomination, a vintage and a price never join them.
+The colour a wine is served as, printed on the wine list beside the wine's
+name: `Rosso`, `Bianco` or `Rosato`. The source writes the word in sentence
+case and the stylesheet sets it in capitals, in the producer's printed-label
+register, after the name and behind a mid-dot. The type is the wine's own, not
+the Comitato's: a Montepulciano or a Ripasso is a `Rosso`, a Pecorino a
+`Bianco`, and a Cerasuolo — in Abruzzo, the rosato — a `Rosato`. The vocabulary
+is closed to those three words; a denomination, a vintage and a price never
+join them.
 
 ## Cassa
 

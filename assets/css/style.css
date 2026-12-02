@@ -1660,12 +1660,13 @@
 
   /*
    * La lista dei vini: le quattro Cantine senza provider portano, al posto
-   * della frase, i vini che servono col loro produttore e il loro tipo. È un
-   * elenco di definizioni introdotto a chi ascolta come «I vini» e senza un
-   * titolo visibile. Il vino tiene il registro serif della frase al gradino di
-   * lettura, in inchiostro pieno; produttore e tipo vestono quello delle
-   * etichette stampate, lo stesso della riga del provider, separati da un
-   * punto medio. La lista si stacca dal titolo di --space-3 e ogni coppia
+   * della frase, i vini che servono col loro tipo accanto al nome e il loro
+   * produttore sotto. È un elenco di definizioni introdotto a chi ascolta come
+   * «I vini» e senza un titolo visibile. Il vino tiene il registro serif della
+   * frase al gradino di lettura, in inchiostro pieno; il tipo, sulla stessa
+   * riga, e il produttore, sulla riga sotto, vestono quello delle etichette
+   * stampate, lo stesso della riga del provider, il tipo dopo il nome dietro
+   * un punto medio. La lista si stacca dal titolo di --space-3 e ogni coppia
    * dalla precedente di --space-2: nessun nuovo colore, carattere, filo,
    * ombra, raggio o cornice.
    */
@@ -1686,11 +1687,18 @@
     line-height: 1.5;
   }
 
-  .mappa__dialog-wine-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+  .mappa__dialog-wine-producer {
     margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .mappa__dialog-wine-type {
     color: var(--ink-muted);
     font-family: var(--sans);
     font-size: var(--step--1);

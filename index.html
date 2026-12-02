@@ -95,7 +95,7 @@
          accoppiarsi al foglio precedente che il browser tiene per dieci
          minuti. Dopo ogni modifica a style.css, ristampare qui: il test lo
          impone. Vedi ADR-0029. -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=9f664dbcdb">
+    <link rel="stylesheet" href="/assets/css/style.css?v=4580b965e0">
   </head>
   <body>
     <!--
@@ -592,11 +592,11 @@
 
           LA LISTA DEI VINI: le quattro Cantine del vino, senza provider,
           portano al posto della frase la lista che il Comitato ha confermato.
-          È un elenco di definizioni, ogni vino col suo produttore e il suo
-          tipo, introdotto a chi ascolta come «I vini» e senza un titolo
-          visibile: il vino tiene il serif del pannello al gradino di lettura,
-          il produttore e il tipo vestono il registro delle etichette stampate,
-          come la riga del provider.
+          È un elenco di definizioni, ogni vino col suo tipo accanto al nome e
+          il suo produttore sotto, introdotto a chi ascolta come «I vini» e
+          senza un titolo visibile: il vino tiene il serif del pannello al
+          gradino di lettura, il tipo e il produttore vestono il registro delle
+          etichette stampate, come la riga del provider.
 
           Il testo resta nel DOM, così la pagina resta indicizzabile. I
           dialoghi sono l'unica fonte delle voci: non c'è un elenco separato.
@@ -613,18 +613,18 @@
           <h3 class="mappa__dialog-title" id="cantina-casianu-dialog-title">Quissi de Casianu</h3>
           <dl class="mappa__dialog-wines" aria-label="I vini">
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Montepulciano La Grondaia</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Olivastri</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Montepulciano La Grondaia</span>
                 <span class="mappa__dialog-wine-type">Rosso</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Olivastri</dd>
             </div>
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Cerasuolo</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Buzzarone</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Cerasuolo</span>
                 <span class="mappa__dialog-wine-type">Rosato</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Buzzarone</dd>
             </div>
           </dl>
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
@@ -658,18 +658,18 @@
           <h3 class="mappa__dialog-title" id="cantina-santuccella-dialog-title">Quissi de Santuccella</h3>
           <dl class="mappa__dialog-wines" aria-label="I vini">
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Pecorino</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Gentile</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Pecorino</span>
                 <span class="mappa__dialog-wine-type">Bianco</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Gentile</dd>
             </div>
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Montepulciano Paries</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">La Valle Dei Parete</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Montepulciano Paries</span>
                 <span class="mappa__dialog-wine-type">Rosso</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">La Valle Dei Parete</dd>
             </div>
           </dl>
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
@@ -679,18 +679,18 @@
           <h3 class="mappa__dialog-title" id="cantina-macellaru-dialog-title">Quissi de Santu</h3>
           <dl class="mappa__dialog-wines" aria-label="I vini">
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Ripasso della Valpolicella</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Tommasi</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Ripasso della Valpolicella</span>
                 <span class="mappa__dialog-wine-type">Rosso</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Tommasi</dd>
             </div>
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Cerasuolo Scuderie Ducali</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Centorame</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Cerasuolo Scuderie Ducali</span>
                 <span class="mappa__dialog-wine-type">Rosato</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Centorame</dd>
             </div>
           </dl>
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>
@@ -721,18 +721,18 @@
           <h3 class="mappa__dialog-title" id="cantina-gabriele-dialog-title">Quissi de Gabriele</h3>
           <dl class="mappa__dialog-wines" aria-label="I vini">
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Montepulciano Incanto</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Marramiero</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Montepulciano Incanto</span>
                 <span class="mappa__dialog-wine-type">Rosso</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Marramiero</dd>
             </div>
             <div class="mappa__dialog-wine">
-              <dt class="mappa__dialog-wine-name">Pecorino Scuderie Ducali</dt>
-              <dd class="mappa__dialog-wine-meta">
-                <span class="mappa__dialog-wine-producer">Centorame</span>
+              <dt class="mappa__dialog-wine-name">
+                <span class="mappa__dialog-wine-label">Pecorino Scuderie Ducali</span>
                 <span class="mappa__dialog-wine-type">Bianco</span>
-              </dd>
+              </dt>
+              <dd class="mappa__dialog-wine-producer">Centorame</dd>
             </div>
           </dl>
           <button type="button" class="mappa__dialog-close" data-close>Chiudi</button>

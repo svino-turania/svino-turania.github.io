@@ -215,9 +215,9 @@ provider; where a Cantina has two, each panel names its own. Where no provider
 is confirmed the line is simply absent. The sentence speaks in the page's `voi`
 voice and adds no fact the Comitato has not confirmed. The four Cantine that
 serve only wine carry no sentence: in its place each lists the wines it serves,
-every wine paired with its producer and its type — `Rosso`, `Bianco` or
-`Rosato` — in a description list introduced to assistive technology as
-`I vini` and with no visible heading.
+every wine with its type beside the name and its producer below — `Rosso`,
+`Bianco` or `Rosato` — in a description list introduced to assistive technology
+as `I vini` and with no visible heading.
 
 Four of those dots — the Cantine whose panel confirms nothing but wine — are
 22 px bordeaux seals with the Material `wine_bar` glass knocked out in cream.
@@ -297,7 +297,7 @@ fallbacks; ADR-0033 records the split Cantina — the serving model, the two dot
 joined to one true point, the beer disc and the accessible names that keep the
 two controls apart; ADR-0034 records the published wine lists and the seal's
 re-derived rule — a panel with no provider that lists its wines; ADR-0035
-records the type beside each wine's producer.
+records the type beside each wine's name.
 
 The Programma follows as the second illustrated chapter and as the page's
 mid-walk strong surface: a full-bleed bordeaux interlude with the printed label — sans, the
@@ -561,14 +561,15 @@ and every sentence verbatim.
 The wine list is confirmed content, not a placeholder: a
 `<dl class="mappa__dialog-wines" aria-label="I vini">` holding one
 `<div class="mappa__dialog-wine">` per wine, each with a
-`<dt class="mappa__dialog-wine-name">` and a
-`<dd class="mappa__dialog-wine-meta">` holding the
-`<span class="mappa__dialog-wine-producer">` and the
-`<span class="mappa__dialog-wine-type">`. It carries no visible heading; the
-wine name wears the dialog's serif, and the producer and type the provider
-line's printed label, the type after the producer behind a mid-dot. The type is
-one of `Rosso`, `Bianco`, `Rosato` — the wine's own, not a denomination — and a
-test pins each pair and its type, in order (ADR-0034, ADR-0035).
+`<dt class="mappa__dialog-wine-name">` holding a
+`<span class="mappa__dialog-wine-label">` and, after it, the
+`<span class="mappa__dialog-wine-type">`, and a
+`<dd class="mappa__dialog-wine-producer">` under it. It carries no visible
+heading; the wine and its type share one line — the name in the dialog's
+serif, the type in the provider line's printed label behind a mid-dot — and
+the producer wears that label below. The type is one of `Rosso`, `Bianco`,
+`Rosato` — the wine's own, not a denomination — and a test pins each wine, its
+producer and its type, in order (ADR-0034, ADR-0035).
 
 To add an entry, add one dot and one panel of the same `id`, and give the dot
 its own `--bloom` — its place in the plan's order, from zero — so the stagger
@@ -821,8 +822,9 @@ sentence, each verbatim. The four wine panels carry no sentence: it requires
 their wine list, every wine, producer and type in order, introduced as `I vini`
 with no visible heading, and asserts the old single inside line gone from the
 markup and the stylesheet. It also asserts the panel's two registers in the
-stylesheet — the provider's printed label and the copy's serif, the producer
-and the type reusing the label — without a new frame, colour or motion. It
+stylesheet — the provider's printed label and the copy's serif, the type beside
+the name and the producer below reusing the label — without a new frame, colour
+or motion. It
 requires one button dot and one dialog per serving, with the
 same `id` set, and fails if the chapter still has a visible list outside the
 dialogs or a `<details>`. It

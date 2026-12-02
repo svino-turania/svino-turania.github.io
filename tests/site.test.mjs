@@ -6063,15 +6063,19 @@ const providerNames = (paragraph) => {
 
 /*
  * I vini di un pannello, in ordine di lettura: ogni coppia nome + produttore +
- * tipo. Un pannello senza lista restituisce [].
+ * tipo. Il tipo si legge dentro il nome, accanto al vino; il produttore dalla
+ * riga sotto. Un pannello senza lista restituisce [].
  */
 const winePairs = (panel) =>
   [...(panel?.querySelectorAll('.mappa__dialog-wine') ?? [])].map((pair) => ({
-    name: normalize(pair.querySelector('.mappa__dialog-wine-name')?.textContent),
+    name: normalize(pair.querySelector('.mappa__dialog-wine-label')?.textContent),
     producer: normalize(
       pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
     ),
-    type: normalize(pair.querySelector('.mappa__dialog-wine-type')?.textContent),
+    type: normalize(
+      pair.querySelector('.mappa__dialog-wine-name .mappa__dialog-wine-type')
+        ?.textContent,
+    ),
   }));
 
 // Gli anelli scostati: quelli che portano uno scostamento scritto, e solo quelli.
@@ -8394,8 +8398,9 @@ test('il pannello della Mappa separa chi serve dalla frase, in due registri', ()
    * The wine list takes the sentence's place on the four wine panels: a
    * description list without a visible title, set --space-3 below the heading,
    * one pair --space-2 from the next. The wine keeps the sentence's serif
-   * register at the reading step; the producer reuses the provider line's
-   * printed-label register, so the panel's two registers stay two.
+   * register at the reading step; the type, beside it, and the producer, below
+   * it, reuse the provider line's printed-label register, so the panel's two
+   * registers stay two.
    */
   const wines = ruleBodyFor(css, '.mappa__dialog-wines');
   assert.ok(wines, 'manca la regola della lista dei vini');
@@ -8419,32 +8424,51 @@ test('il pannello della Mappa separa chi serve dalla frase, in due registri', ()
   assert.match(wineName, /font-size:\s*var\(--step-0\)/, 'il vino non usa il gradino di lettura');
   assert.match(wineName, /color:\s*var\(--ink\)/, 'il vino non scrive in inchiostro');
 
-  const wineMeta = ruleBodyFor(css, '.mappa__dialog-wine-meta');
-  assert.ok(wineMeta, 'manca la regola del produttore e del tipo del vino');
-  assert.match(wineMeta, /font-family:\s*var\(--sans\)/, 'il produttore non usa il sans');
-  assert.match(wineMeta, /text-transform:\s*uppercase/, 'il produttore non è maiuscolo');
+  const wineProducer = ruleBodyFor(css, '.mappa__dialog-wine-producer');
+  assert.ok(wineProducer, 'manca la regola del produttore del vino');
+  assert.match(wineProducer, /font-family:\s*var\(--sans\)/, 'il produttore non usa il sans');
+  assert.match(wineProducer, /text-transform:\s*uppercase/, 'il produttore non è maiuscolo');
   assert.match(
-    wineMeta,
+    wineProducer,
     /font-size:\s*var\(--step--1\)/,
     'il produttore non usa il gradino più piccolo',
   );
-  assert.match(wineMeta, /font-weight:\s*700/, 'il produttore non è in grassetto');
+  assert.match(wineProducer, /font-weight:\s*700/, 'il produttore non è in grassetto');
   assert.match(
-    wineMeta,
+    wineProducer,
     /letter-spacing:\s*0\.16em/,
     'il produttore non usa la spaziatura delle etichette stampate',
   );
   assert.match(
-    wineMeta,
+    wineProducer,
     /color:\s*var\(--ink-muted\)/,
     'il produttore non usa l’inchiostro spento',
   );
-  assert.match(wineMeta, /display:\s*flex/, 'produttore e tipo non stanno sulla stessa riga');
-  assert.match(wineMeta, /flex-wrap:\s*wrap/, 'produttore e tipo non vanno a capo');
+
+  const wineType = ruleBodyFor(css, '.mappa__dialog-wine-type');
+  assert.ok(wineType, 'manca la regola del tipo del vino');
+  assert.match(wineType, /font-family:\s*var\(--sans\)/, 'il tipo non usa il sans');
+  assert.match(wineType, /text-transform:\s*uppercase/, 'il tipo non è maiuscolo');
+  assert.match(
+    wineType,
+    /font-size:\s*var\(--step--1\)/,
+    'il tipo non usa il gradino più piccolo',
+  );
+  assert.match(wineType, /font-weight:\s*700/, 'il tipo non è in grassetto');
+  assert.match(
+    wineType,
+    /letter-spacing:\s*0\.16em/,
+    'il tipo non usa la spaziatura delle etichette stampate',
+  );
+  assert.match(
+    wineType,
+    /color:\s*var\(--ink-muted\)/,
+    'il tipo non usa l’inchiostro spento',
+  );
 
   const wineSeparator = ruleBodyFor(css, '.mappa__dialog-wine-type::before');
-  assert.ok(wineSeparator, 'manca il punto medio fra produttore e tipo');
-  assert.match(wineSeparator, /content:\s*"·"/, 'il tipo non è separato dal produttore');
+  assert.ok(wineSeparator, 'manca il punto medio fra nome e tipo');
+  assert.match(wineSeparator, /content:\s*"·"/, 'il tipo non è separato dal nome');
   assert.match(
     wineSeparator,
     /padding-inline-end:\s*var\(--space-1\)/,
@@ -8453,7 +8477,7 @@ test('il pannello della Mappa separa chi serve dalla frase, in due registri', ()
 
   // The frame, the close control and the panel's motion are untouched by the
   // new content: the register adds no colour, font, rule, shadow or radius.
-  for (const body of [provider, sentence, wines, winePair, wineName, wineMeta, wineSeparator]) {
+  for (const body of [provider, sentence, wines, winePair, wineName, wineProducer, wineType, wineSeparator]) {
     assert.doesNotMatch(body, /border|box-shadow|background|border-radius/, 'la nuova riga porta una cornice o un fondo');
     assert.doesNotMatch(body, /\b(?:animation|transition)\s*:/, 'la nuova riga aggiunge movimento');
   }

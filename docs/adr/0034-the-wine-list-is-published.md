@@ -9,8 +9,8 @@
   disc, the cream glass, the bloom ring and the print and no-script fallbacks
   stand)
 - **Amended by:** ADR-0035 (the wine list gains the wine's type beside the
-  producer; the description list, its registers, the seal and the four panels
-  stand)
+  wine's name; the description list, its registers, the seal and the four
+  panels stand)
 - **Related:** ADR-0022, ADR-0026, `GLOSSARY.md` (*Cantina*, *Mappa del
   Borgo*), README (*Composition*, *Editorial workflow*, *Content policy*,
   *Tests*), `index.html`, `assets/css/style.css`, `tests/site.test.mjs`
