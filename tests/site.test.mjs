@@ -40,17 +40,6 @@ const MERCATINO_PARAGRAPH =
   "Come nella prima edizione, anche quest'anno c'è un mercatino: produttori locali espongono i loro prodotti. Si gira tra le bancarelle con curiosità, si guarda, si chiede, e ci si porta a casa qualcosa. La cosa migliore, qui come nelle cantine, è fermarsi a parlare.";
 
 /*
- * La promessa della lista dei vini: l'unica eccezione deliberata alla regola
- * che vieta il testo segnaposto. È un impegno che il Comitato terrà, scritto al
- * futuro e senza «presto», «a breve» o «prossimamente»: le quattro Cantine che
- * servono solo vino, senza un provider confermato, la portano alla lettera.
- * Non porta una formula d'attesa: la promessa dice ciò che il Comitato farà,
- * e le frasi dei pannelli non ripetono lo stesso invito a prendersela comoda.
- */
-const WINE_LIST_SENTENCE =
-  'Assaggiate il vino: la lista dei vini arriverà su questa pagina.';
-
-/*
  * Il bicchiere del sigillo è Google's Material Icons `wine_bar`, preso
  * invariato e riempito con `currentColor`, come i due pictogrammi dei Bagni.
  * Il `d` è quello dell'icona scaricata, con le virgole portate a spazi dalla
@@ -3989,15 +3978,14 @@ test('la pagina non promette nulla che il comitato non abbia deciso', () => {
   }
 
   /*
-   * The wine list is the one thing the page promises without having it yet.
-   * That promise is a deliberate exception to the no-placeholder rule — a real
-   * commitment in the future tense, with no timeline word — and it is pinned
-   * verbatim so a later edit cannot soften it into `prossimamente`.
+   * La lista dei vini è pubblicata, quindi la promessa che la annunciava è
+   * uscita dalla pagina: senza i vini nei pannelli, la frase non deve tornare
+   * né come promessa né come formula d'attesa.
    */
-  assert.equal(
-    occurrences(text, WINE_LIST_SENTENCE.toLowerCase()),
-    4,
-    'la promessa della lista dei vini non compare nei quattro pannelli senza provider',
+  assert.doesNotMatch(
+    text,
+    /lista dei vini arriver/i,
+    'la pagina promette ancora una lista dei vini che ora pubblica',
   );
 
   assert.doesNotMatch(html, /mailto:|tel:/i, 'la pagina espone un contatto');
@@ -5833,7 +5821,10 @@ const MAPPA_ENTRIES = Object.freeze([
     id: 'cantina-casianu',
     name: 'Quissi de Casianu',
     providers: [],
-    sentence: WINE_LIST_SENTENCE,
+    wines: [
+      { name: 'Montepulciano La Grondaia', producer: 'Olivastri', type: 'Rosso' },
+      { name: 'Cerasuolo', producer: 'Buzzarone', type: 'Rosato' },
+    ],
     x: '43.52%',
     y: '43.19%',
     // Il sigillo da 22 px, nella piazza, prende il passo più grande fra i
@@ -5884,7 +5875,14 @@ const MAPPA_ENTRIES = Object.freeze([
     id: 'cantina-santuccella',
     name: 'Quissi de Santuccella',
     providers: [],
-    sentence: WINE_LIST_SENTENCE,
+    wines: [
+      { name: 'Pecorino', producer: 'Gentile', type: 'Bianco' },
+      {
+        name: 'Montepulciano Paries',
+        producer: 'La Valle Dei Parete',
+        type: 'Rosso',
+      },
+    ],
     x: '61.21%',
     y: '75.24%',
     nudge: { dx: 0, dy: 0 },
@@ -5893,7 +5891,10 @@ const MAPPA_ENTRIES = Object.freeze([
     id: 'cantina-macellaru',
     name: 'Quissi de Santu',
     providers: [],
-    sentence: WINE_LIST_SENTENCE,
+    wines: [
+      { name: 'Ripasso della Valpolicella', producer: 'Tommasi', type: 'Rosso' },
+      { name: 'Cerasuolo Scuderie Ducali', producer: 'Centorame', type: 'Rosato' },
+    ],
     x: '47.43%',
     y: '72.24%',
     nudge: { dx: -5, dy: 16 },
@@ -5931,7 +5932,10 @@ const MAPPA_ENTRIES = Object.freeze([
     id: 'cantina-gabriele',
     name: 'Quissi de Gabriele',
     providers: [],
-    sentence: WINE_LIST_SENTENCE,
+    wines: [
+      { name: 'Montepulciano Incanto', producer: 'Marramiero', type: 'Rosso' },
+      { name: 'Pecorino Scuderie Ducali', producer: 'Centorame', type: 'Bianco' },
+    ],
     x: '27.65%',
     y: '44.30%',
     nudge: { dx: -11, dy: 7 },
@@ -5950,17 +5954,15 @@ const MAPPA_ENTRIES = Object.freeze([
 
 /*
  * Il sigillo del vino è una regola, non un elenco: un punto è un sigillo se e
- * solo se il suo pannello non nomina un provider e porta la promessa della
- * lista dei vini. Il raggio del segno visibile è il disco da 22 px per un
- * sigillo e l'anello da 13 px per ogni altro punto.
+ * solo se il suo pannello non nomina un provider e lista soltanto i suoi vini.
+ * Il raggio del segno visibile è il disco da 22 px per un sigillo e l'anello da
+ * 13 px per ogni altro punto.
  */
 const panelIsWineOnly = (document, id) => {
   const panel = document.getElementById(`${id}-dialog`);
   const provider = panel.querySelector('.mappa__dialog-provider');
-  const sentence = normalize(
-    panel.querySelector('.mappa__dialog-sentence')?.textContent ?? '',
-  );
-  return provider === null && sentence === WINE_LIST_SENTENCE;
+  const wines = panel.querySelectorAll('.mappa__dialog-wine').length;
+  return provider === null && wines > 0;
 };
 /*
  * Il disco da 22 px è del sigillo del vino e del servizio che serve birra;
@@ -6059,6 +6061,23 @@ const providerNames = (paragraph) => {
   return lines.map((chunk) => normalize(chunk.join('')));
 };
 
+/*
+ * I vini di un pannello, in ordine di lettura: ogni coppia nome + produttore +
+ * tipo. Il tipo si legge dentro il nome, accanto al vino; il produttore dalla
+ * riga sotto. Un pannello senza lista restituisce [].
+ */
+const winePairs = (panel) =>
+  [...(panel?.querySelectorAll('.mappa__dialog-wine') ?? [])].map((pair) => ({
+    name: normalize(pair.querySelector('.mappa__dialog-wine-label')?.textContent),
+    producer: normalize(
+      pair.querySelector('.mappa__dialog-wine-producer')?.textContent,
+    ),
+    type: normalize(
+      pair.querySelector('.mappa__dialog-wine-name .mappa__dialog-wine-type')
+        ?.textContent,
+    ),
+  }));
+
 // Gli anelli scostati: quelli che portano uno scostamento scritto, e solo quelli.
 const displacedDots = () =>
   MAPPA_ENTRIES.filter(({ nudge }) => nudge.dx !== 0 || nudge.dy !== 0);
@@ -6082,11 +6101,17 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
   /*
    * The visible list left the page in #82: the dialogs are the only
    * entries, so no list, no <details>, and no second copy of the Cantina text.
+   * The only `dl` the chapter may carry is a wine panel's list.
    */
   assert.equal(
-    section.querySelectorAll('ul, ol, dl, details, .mappa__list, .mappa__entry').length,
+    section.querySelectorAll('ul, ol, details, .mappa__list, .mappa__entry').length,
     0,
     'la Mappa ha ancora l’elenco delle voci: i dialoghi sono le uniche voci',
+  );
+  assert.equal(
+    section.querySelectorAll('dl:not(.mappa__dialog-wines)').length,
+    0,
+    'la Mappa ha un elenco fuori dai pannelli: i dialoghi sono le uniche voci',
   );
 
   const dialogs = [...section.querySelectorAll('dialog.mappa__dialog')];
@@ -6102,10 +6127,10 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
   );
 
   // The visible text excludes the fallback stylesheet's own source: CSS is not
-  // prose, but every Cantina title, provider line and sentence must still
-  // appear only in its dialogs. Four Cantine serve `vino` with no provider
-  // confirmed and share one sentence, so a sentence's count is the number of
-  // rows that carry it, never a second copy beside the dialogs.
+  // prose, but every Cantina title, provider line, sentence and wine must still
+  // appear only in its dialogs. The four Cantine that serve only wine carry a
+  // list instead of a sentence, so the expected copy is whichever the row
+  // confirms.
   const clone = section.cloneNode(true);
   for (const style of clone.querySelectorAll('style')) {
     style.remove();
@@ -6129,11 +6154,6 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
       expected.name,
       `il dialogo ${expected.id} non porta il titolo della voce`,
     );
-    assert.equal(
-      normalize(dialog.querySelector('.mappa__dialog-sentence')?.textContent),
-      expected.sentence,
-      `il dialogo ${expected.id} non porta la sua frase, alla lettera`,
-    );
     assert.deepEqual(
       providerNames(dialog.querySelector('.mappa__dialog-provider')),
       expected.providers,
@@ -6144,24 +6164,74 @@ test('la Mappa del Borgo sta fra la prosa e il Programma e pubblica le voci del 
       nameCount(expected.name),
       `il titolo ${expected.id} compare fuori dai dialoghi: i dialoghi sono l’unica voce`,
     );
-    assert.equal(
-      count(expected.sentence),
-      sentenceCount(expected.sentence),
-      `la frase di ${expected.id} compare fuori dal suo dialogo: i dialoghi sono l’unica voce`,
-    );
+    if (expected.wines) {
+      assert.equal(
+        dialog.querySelector('.mappa__dialog-sentence'),
+        null,
+        `il dialogo ${expected.id} porta ancora la frase al posto della lista dei vini`,
+      );
+      const list = dialog.querySelector('.mappa__dialog-wines');
+      assert.ok(list, `il dialogo ${expected.id} non porta la lista dei vini`);
+      assert.equal(
+        normalize(list.getAttribute('aria-label') ?? ''),
+        'I vini',
+        `la lista dei vini di ${expected.id} non è introdotta come «I vini»`,
+      );
+      assert.deepEqual(
+        winePairs(list),
+        expected.wines,
+        `la lista dei vini di ${expected.id} non è quella confermata, in ordine`,
+      );
+    } else {
+      assert.equal(
+        normalize(dialog.querySelector('.mappa__dialog-sentence')?.textContent),
+        expected.sentence,
+        `il dialogo ${expected.id} non porta la sua frase, alla lettera`,
+      );
+      assert.equal(
+        dialog.querySelector('.mappa__dialog-wines'),
+        null,
+        `il dialogo ${expected.id} porta una lista dei vini senza vini confermati`,
+      );
+      assert.equal(
+        count(expected.sentence),
+        sentenceCount(expected.sentence),
+        `la frase di ${expected.id} compare fuori dal suo dialogo: i dialoghi sono l’unica voce`,
+      );
+    }
   });
+
+  // I vini vivono solo nei loro pannelli: fuori dai dialoghi non resta né un
+  // nome né un produttore.
+  const outside = section.cloneNode(true);
+  for (const node of outside.querySelectorAll('style, dialog.mappa__dialog')) {
+    node.remove();
+  }
+  const outsideText = normalize(outside.textContent);
+  for (const entry of MAPPA_ENTRIES) {
+    for (const wine of entry.wines ?? []) {
+      assert.ok(
+        !outsideText.includes(wine.name),
+        `il vino ${wine.name} compare fuori dai dialoghi: i dialoghi sono l’unica voce`,
+      );
+      assert.ok(
+        !outsideText.includes(wine.producer),
+        `il produttore ${wine.producer} compare fuori dai dialoghi: i dialoghi sono l’unica voce`,
+      );
+    }
+  }
 });
 
-test('le intestazioni, i provider e le frasi della Mappa sono, in ordine, quelli del piano', () => {
+test('le intestazioni, i provider, le frasi e i vini della Mappa sono, in ordine, quelli del piano', () => {
   const document = loadSite();
   const section = document.querySelector('section.mappa');
   const dialogs = [...section.querySelectorAll('dialog.mappa__dialog')];
 
   /*
    * The plan's rows are the whole set, in its order: a heading, a provider
-   * line or a sentence left over from another register would change one of
-   * these lists and fail. Pinning the set is how absence is kept — the suite
-   * does not reprint the names it retired.
+   * line, a sentence or a wine list left over from another register would
+   * change one of these lists and fail. Pinning the set is how absence is
+   * kept — the suite does not reprint the names it retired.
    */
   assert.equal(dialogs.length, MAPPA_ENTRIES.length, 'la Mappa non ha le righe del piano');
   assert.deepEqual(
@@ -6174,10 +6244,20 @@ test('le intestazioni, i provider e le frasi della Mappa sono, in ordine, quelli
     MAPPA_ENTRIES.map((entry) => entry.providers),
     'i provider dei pannelli non sono, in ordine, quelli confermati',
   );
+  const panelCopy = (dialog) =>
+    dialog.querySelector('.mappa__dialog-wines')
+      ? { wines: winePairs(dialog) }
+      : {
+          sentence: normalize(
+            dialog.querySelector('.mappa__dialog-sentence')?.textContent,
+          ),
+        };
   assert.deepEqual(
-    dialogs.map((dialog) => normalize(dialog.querySelector('.mappa__dialog-sentence')?.textContent)),
-    MAPPA_ENTRIES.map((entry) => entry.sentence),
-    'le frasi dei pannelli non sono, in ordine, quelle approvate',
+    dialogs.map(panelCopy),
+    MAPPA_ENTRIES.map((entry) =>
+      entry.wines ? { wines: entry.wines } : { sentence: entry.sentence },
+    ),
+    'le frasi e le liste dei vini dei pannelli non sono, in ordine, quelle approvate',
   );
 
   /*
@@ -6269,7 +6349,7 @@ test('ogni punto della Mappa è un pulsante che apre il suo dialogo e nessun pun
     );
     /*
      * Il sigillo del vino: un punto è un sigillo se e solo se il suo pannello
-     * non nomina un provider e porta la promessa della lista dei vini. Il
+     * non nomina un provider e lista soltanto i suoi vini. Il
      * servizio che serve birra porta invece un disco bordeaux con il boccale:
      * una classe sua, non quella del sigillo. Entrambi i glifi sono decorativi
      * e riempiti con currentColor, come i pictogrammi dei Bagni: non
@@ -6584,9 +6664,10 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
 
     /*
      * The provider is its own paragraph under the heading, present only where
-     * the Comitato confirmed one, and the sentence follows it. Where no
-     * provider is confirmed the element is absent — not empty, not a dash and
-     * not an invented name.
+     * the Comitato confirmed one. Where no provider is confirmed the element
+     * is absent — not empty, not a dash and not an invented name. The panel's
+     * last content is the sentence, or the wine list on the four Cantine that
+     * serve only wine.
      */
     const provider = dialog.querySelector('.mappa__dialog-provider');
     const sentence = dialog.querySelector('.mappa__dialog-sentence');
@@ -6624,17 +6705,52 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
         );
       }
     }
-    assert.ok(sentence, `il dialogo ${expected.id} non ha la sua frase`);
-    assert.equal(
-      normalize(sentence.textContent),
-      expected.sentence,
-      `la frase del dialogo ${expected.id} non è quella approvata`,
-    );
-    assert.equal(
-      provider ? provider.nextElementSibling : heading.nextElementSibling,
-      sentence,
-      `la frase di ${expected.id} non segue il provider o, se manca, il titolo`,
-    );
+    if (expected.wines) {
+      assert.equal(
+        sentence,
+        null,
+        `il dialogo ${expected.id} porta ancora una frase oltre alla lista dei vini`,
+      );
+      const list = dialog.querySelector('.mappa__dialog-wines');
+      assert.ok(list, `il dialogo ${expected.id} non ha la lista dei vini`);
+      assert.equal(
+        normalize(list.getAttribute('aria-label') ?? ''),
+        'I vini',
+        `la lista dei vini di ${expected.id} non è introdotta come «I vini»`,
+      );
+      assert.equal(
+        list.querySelector('h1, h2, h3, h4, h5, h6, [role="heading"]'),
+        null,
+        `la lista dei vini di ${expected.id} porta un titolo visibile`,
+      );
+      assert.deepEqual(
+        winePairs(list),
+        expected.wines,
+        `la lista dei vini di ${expected.id} non è quella approvata`,
+      );
+      assert.equal(
+        (provider ?? heading).nextElementSibling,
+        list,
+        `la lista dei vini di ${expected.id} non segue il titolo`,
+      );
+    } else {
+      assert.ok(sentence, `il dialogo ${expected.id} non ha la sua frase`);
+      assert.equal(
+        normalize(sentence.textContent),
+        expected.sentence,
+        `la frase del dialogo ${expected.id} non è quella approvata`,
+      );
+      assert.equal(
+        dialog.querySelector('.mappa__dialog-wines'),
+        null,
+        `il dialogo ${expected.id} porta una lista dei vini senza vini confermati`,
+      );
+      assert.equal(
+        provider ? provider.nextElementSibling : heading.nextElementSibling,
+        sentence,
+        `la frase di ${expected.id} non segue il provider o, se manca, il titolo`,
+      );
+    }
 
     // La cautela è uscita da ogni pannello: il piano colloca i punti.
     assert.equal(
@@ -6661,8 +6777,8 @@ test('ogni voce si apre in un dialogo nativo, intitolato col suo nome, col provi
     );
     assert.equal(
       close.previousElementSibling,
-      sentence,
-      `Chiudi non segue la frase nel dialogo ${expected.id}`,
+      expected.wines ? dialog.querySelector('.mappa__dialog-wines') : sentence,
+      `Chiudi non segue la frase o la lista dei vini nel dialogo ${expected.id}`,
     );
   });
 
@@ -7221,11 +7337,11 @@ test('la Mappa non conta, non disegna un percorso e non nomina ciò che non è c
 
   /*
    * Il sigillo è una regola, non un elenco: un punto è un sigillo se e solo
-   * se il suo pannello non nomina un provider e porta la promessa della lista
-   * dei vini. Oggi sono quattro, e la suite li nomina verbatim perché un
-   * edit di contenuto che ne cambi il numero si veda in revisione e non si
-   * scopra sulla pagina. Brunetto, che ha un provider ma nessun piatto, resta
-   * un punto semplice: il segno dice «solo vino», non «cibo».
+   * se il suo pannello non nomina un provider e lista soltanto i suoi vini.
+   * Oggi sono quattro, e la suite li nomina verbatim perché un edit di
+   * contenuto che ne cambi il numero si veda in revisione e non si scopra
+   * sulla pagina. Brunetto, che ha un provider ma nessun piatto, resta un
+   * punto semplice: il segno dice «solo vino», non «cibo».
    */
   const sealIds = [
     'cantina-casianu',
@@ -8278,9 +8394,90 @@ test('il pannello della Mappa separa chi serve dalla frase, in due registri', ()
     'la frase non si stacca di --space-3 dal provider o dal titolo',
   );
 
+  /*
+   * The wine list takes the sentence's place on the four wine panels: a
+   * description list without a visible title, set --space-3 below the heading,
+   * one pair --space-2 from the next. The wine keeps the sentence's serif
+   * register at the reading step; the type, beside it, and the producer, below
+   * it, reuse the provider line's printed-label register, so the panel's two
+   * registers stay two.
+   */
+  const wines = ruleBodyFor(css, '.mappa__dialog-wines');
+  assert.ok(wines, 'manca la regola della lista dei vini');
+  assert.match(
+    wines,
+    /margin:\s*var\(--space-3\)\s+0\s+0/,
+    'la lista dei vini non si stacca di --space-3 dal titolo',
+  );
+
+  const winePair = ruleBodyFor(css, '.mappa__dialog-wine + .mappa__dialog-wine');
+  assert.ok(winePair, 'manca la regola che separa le coppie della lista dei vini');
+  assert.match(
+    winePair,
+    /margin-block-start:\s*var\(--space-2\)/,
+    'le coppie della lista dei vini non si staccano di --space-2',
+  );
+
+  const wineName = ruleBodyFor(css, '.mappa__dialog-wine-name');
+  assert.ok(wineName, 'manca la regola del nome del vino');
+  assert.match(wineName, /font-family:\s*var\(--serif\)/, 'il vino non usa il serif del pannello');
+  assert.match(wineName, /font-size:\s*var\(--step-0\)/, 'il vino non usa il gradino di lettura');
+  assert.match(wineName, /color:\s*var\(--ink\)/, 'il vino non scrive in inchiostro');
+
+  const wineProducer = ruleBodyFor(css, '.mappa__dialog-wine-producer');
+  assert.ok(wineProducer, 'manca la regola del produttore del vino');
+  assert.match(wineProducer, /font-family:\s*var\(--sans\)/, 'il produttore non usa il sans');
+  assert.match(wineProducer, /text-transform:\s*uppercase/, 'il produttore non è maiuscolo');
+  assert.match(
+    wineProducer,
+    /font-size:\s*var\(--step--1\)/,
+    'il produttore non usa il gradino più piccolo',
+  );
+  assert.match(wineProducer, /font-weight:\s*700/, 'il produttore non è in grassetto');
+  assert.match(
+    wineProducer,
+    /letter-spacing:\s*0\.16em/,
+    'il produttore non usa la spaziatura delle etichette stampate',
+  );
+  assert.match(
+    wineProducer,
+    /color:\s*var\(--ink-muted\)/,
+    'il produttore non usa l’inchiostro spento',
+  );
+
+  const wineType = ruleBodyFor(css, '.mappa__dialog-wine-type');
+  assert.ok(wineType, 'manca la regola del tipo del vino');
+  assert.match(wineType, /font-family:\s*var\(--sans\)/, 'il tipo non usa il sans');
+  assert.match(wineType, /text-transform:\s*uppercase/, 'il tipo non è maiuscolo');
+  assert.match(
+    wineType,
+    /font-size:\s*var\(--step--1\)/,
+    'il tipo non usa il gradino più piccolo',
+  );
+  assert.match(wineType, /font-weight:\s*700/, 'il tipo non è in grassetto');
+  assert.match(
+    wineType,
+    /letter-spacing:\s*0\.16em/,
+    'il tipo non usa la spaziatura delle etichette stampate',
+  );
+  assert.match(
+    wineType,
+    /color:\s*var\(--ink-muted\)/,
+    'il tipo non usa l’inchiostro spento',
+  );
+
+  const wineSeparator = ruleBodyFor(css, '.mappa__dialog-wine-type::before');
+  assert.ok(wineSeparator, 'manca il punto medio fra nome e tipo');
+  assert.match(wineSeparator, /content:\s*"·"/, 'il tipo non è separato dal nome');
+  assert.match(
+    wineSeparator,
+    /padding-inline-end:\s*var\(--space-1\)/,
+    'il punto medio non si stacca dal tipo di --space-1',
+  );
+
   // The frame, the close control and the panel's motion are untouched by the
   // new content: the register adds no colour, font, rule, shadow or radius.
-  for (const body of [provider, sentence]) {
+  for (const body of [provider, sentence, wines, winePair, wineName, wineProducer, wineType, wineSeparator]) {
     assert.doesNotMatch(body, /border|box-shadow|background|border-radius/, 'la nuova riga porta una cornice o un fondo');
     assert.doesNotMatch(body, /\b(?:animation|transition)\s*:/, 'la nuova riga aggiunge movimento');
   }

@@ -1495,7 +1495,7 @@
 
   /*
    * Il sigillo del vino: i quattro punti il cui pannello non nomina un
-   * provider e porta la promessa della lista dei vini. Il segno è un disco
+   * provider e lista soltanto i suoi vini. Il segno è un disco
    * bordeaux da 22 px col bicchiere Material `wine_bar` di crema dentro, senza
    * l'anello del punto semplice. Si distingue dai Bagni — bronzo su crema, una
    * targa — per riempimento e contrasto invertito, mai per la sola tinta. Il
@@ -1656,6 +1656,61 @@
     font-family: var(--serif);
     font-size: var(--step-0);
     line-height: 1.5;
+  }
+
+  /*
+   * La lista dei vini: le quattro Cantine senza provider portano, al posto
+   * della frase, i vini che servono col loro tipo accanto al nome e il loro
+   * produttore sotto. È un elenco di definizioni introdotto a chi ascolta come
+   * «I vini» e senza un titolo visibile. Il vino tiene il registro serif della
+   * frase al gradino di lettura, in inchiostro pieno; il tipo, sulla stessa
+   * riga, e il produttore, sulla riga sotto, vestono quello delle etichette
+   * stampate, lo stesso della riga del provider, il tipo dopo il nome dietro
+   * un punto medio. La lista si stacca dal titolo di --space-3 e ogni coppia
+   * dalla precedente di --space-2: nessun nuovo colore, carattere, filo,
+   * ombra, raggio o cornice.
+   */
+  .mappa__dialog-wines {
+    margin: var(--space-3) 0 0;
+  }
+
+  .mappa__dialog-wine + .mappa__dialog-wine {
+    margin-block-start: var(--space-2);
+  }
+
+  .mappa__dialog-wine-name {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--step-0);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .mappa__dialog-wine-producer {
+    margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .mappa__dialog-wine-type {
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .mappa__dialog-wine-type::before {
+    content: "·";
+    padding-inline-end: var(--space-1);
   }
 
   /* The visible way out: a control in the page's type, with a gold hairline

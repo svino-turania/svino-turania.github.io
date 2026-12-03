@@ -55,14 +55,13 @@ panel opened from it; there is no separate list. A Cantina may have more than
 one provider: each provider is a serving, and the Cantina opens one dot and
 one panel for each. The panels of a split Cantina share the house-title
 heading and differ in their provider line and sentence. Where the panel names
-no provider and carries the wine-list sentence, the dot is a bordeaux seal
-with a wine glass; a serving whose confirmed provider serves beer carries a
-bordeaux disc with a beer glass; every other dot stays plain. The marks state
-what visitors find inside one serving — not a kind of Cantina, and not a
-count. The Mappa states
-no count of Cantine, no route order, no title the Comitato has not confirmed and
-no price. Do not infer a number, a menu, a vendor, a duration or a price from the
-term: none of those is decided.
+no provider and lists only its wines, the dot is a bordeaux seal with a wine
+glass; a serving whose confirmed provider serves beer carries a bordeaux disc
+with a beer glass; every other dot stays plain. The marks state what visitors
+find inside one serving — not a kind of Cantina, and not a count. The Mappa
+states no count of Cantine, no route order, no title the Comitato has not
+confirmed and no price. Do not infer a number, a menu, a vendor, a duration or
+a price from the term: none of those is decided.
 
 ## Provider
 
@@ -72,6 +71,25 @@ confirmed by the Comitato and appears on the panel's provider line — its own
 paragraph under the house title, one name per line, never joined to the food.
 A Cantina may have more than one provider: each is a serving, with its own dot
 and panel under the Cantina's house title.
+
+## Producer
+
+The label or winery on a wine's bottle, printed on the wine list under the
+wine's name. A producer is not a provider: the provider serves at the Cantina,
+while the producer made the wine. The four Cantine that serve only wine pair
+each wine with its producer and its type, and the name is shown as confirmed —
+no price, vintage or denomination is added.
+
+## Wine type
+
+The colour a wine is served as, printed on the wine list beside the wine's
+name: `Rosso`, `Bianco` or `Rosato`. The source writes the word in sentence
+case and the stylesheet sets it in capitals, in the producer's printed-label
+register, after the name and behind a mid-dot. The type is the wine's own, not
+the Comitato's: a Montepulciano or a Ripasso is a `Rosso`, a Pecorino a
+`Bianco`, and a Cerasuolo — in Abruzzo, the rosato — a `Rosato`. The vocabulary
+is closed to those three words; a denomination, a vintage and a price never
+join them.
 
 ## Cassa
 
@@ -144,12 +162,13 @@ foot, where the Pro Loco serves arrosticini, panini con salsiccia and hot
 dog — are bordeaux dots, the page's only bordeaux marks, and each dot is a
 button that opens the serving's panel, carrying the place's name (a Cantina's
 house title, or the piazzale's), the provider where one is confirmed, and a
-sentence on what visitors find inside. A Cantina with two confirmed providers
-opens two dots under the same house title: both are joined to the Cantina's
-true point by a gold hairline, and their panels share the heading and differ
-in their provider line and sentence. Four of the dots — the Cantine whose
-panel confirms only wine — are larger bordeaux seals with a cream wine glass
-knocked out of them; the Palaterra serving at `Quissi de Callaru` is a
+sentence on what visitors find inside — or, on a Cantina that serves only
+wine, the list of its wines with their producers and types. A Cantina with two
+confirmed providers opens two dots under the same house title: both are joined
+to the Cantina's true point by a gold hairline, and their panels share the
+heading and differ in their provider line and sentence. Four of the dots — the
+Cantine whose panel confirms only wine — are larger bordeaux seals with a cream
+wine glass knocked out of them; the Palaterra serving at `Quissi de Callaru` is a
 bordeaux disc with a cream beer glass; the other seven keep the plain ring and
 dot. A seal and the beer disc are still entries: they open a panel, take the
 same focus and bloom the same ring, and print no count. Two Casse are gold marks that name
